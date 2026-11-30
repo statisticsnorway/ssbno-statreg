@@ -37,6 +37,12 @@ jobs:
           byosbom: "dependency-results.sbom.json"
           identity_provider: ${{ secrets.NAIS_WORKLOAD_IDENTITY_PROVIDER }}
           project_id: ${{ secrets.NAIS_MANAGEMENT_PROJECT_ID }}
+      - name: Migrate database
+        uses: ./.github/actions/migrate
+        timeout-minutes: 18
+        with:
+          image: ${{ steps.docker-build-push.outputs.image }}
+          environment: prod
       - name: Deploy to Nais
         uses: nais/deploy/actions/deploy@849e900e3cfa7faf7ad1532bb3a3e6499c932199 # v2
         env:
