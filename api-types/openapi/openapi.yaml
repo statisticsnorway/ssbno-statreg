@@ -247,6 +247,11 @@ components:
         - $ref: '#/components/schemas/Release_get'
         - type: object
           properties:
+            variant:
+              type: object
+              properties:
+                id: { type: integer, readOnly: true }
+                cancelled: { type: boolean }
             frequency:
               $ref: '#/components/schemas/Frequency'
             revision:
@@ -739,6 +744,29 @@ paths:
               schema:
                 type: array
                 items: { $ref: '#/components/schemas/Contact' }
+        default:
+          $ref: '#/components/responses/Error'
+
+  /releases/latest:
+    get:
+      summary: Get the latest past release for each active variant
+      description: Returns the latest past release per variant ID for active statistics with non-cancelled variants and approved releases.
+      security: []
+      tags: [releases]
+      responses:
+        '200':
+          description: List of latest releases per variant
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                  releases:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Release_listing'
         default:
           $ref: '#/components/responses/Error'
 

@@ -6,6 +6,7 @@ import {
   createRelease,
   updateRelease,
   bulkApproveReleases,
+  getLatestReleases,
 } from '@/services/releasesService'
 import { getReleaseVersions } from '@/services/versionService'
 import { requireAdminAuthorization, skipAuth } from '@/../plugins/authMiddleware'
@@ -15,6 +16,15 @@ import { isNumber, ensureString, ensureStringArray, ensureRequiredFieldsExists, 
 import { StatregError } from '@/lib/statregError'
 
 export default function releasesController(router: Router) {
+  router.get('/releases/latest', skipAuth, async (req, res) => {
+    try {
+      const data = await getLatestReleases(prisma)
+      res.json(data)
+    } catch (error) {
+      return handleErrors(error, res)
+    }
+  })
+
   router.get('/releases/:id', skipAuth, async (req, res) => {
     try {
       // If id is undefined, controller will evaluate '/releases' instead

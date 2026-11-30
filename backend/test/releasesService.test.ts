@@ -909,6 +909,8 @@ const mockedReleasesPrismaResult = [
     period_to: new Date('2024-08-31T00:00:00Z'),
     period_from: new Date('2024-08-01T00:00:00Z'),
     variant: {
+      id: 1,
+      cancelled: false,
       frequency: {
         name: 'Måned',
         code: 'M',
@@ -933,6 +935,8 @@ const mockedReleasesPrismaResult = [
     period_to: new Date('2024-12-31T00:00:00Z'),
     period_from: new Date('2024-01-01T00:00:00Z'),
     variant: {
+      id: 2,
+      cancelled: false,
       frequency: {
         name: 'År',
         code: 'Y',
@@ -957,6 +961,8 @@ const mockedReleasesPrismaResult = [
     period_to: new Date('2026-06-30T00:00:00Z'),
     period_from: new Date('2026-01-01T00:00:00Z'),
     variant: {
+      id: 3,
+      cancelled: false,
       frequency: {
         name: 'Halvår',
         code: 'H',
@@ -1012,6 +1018,10 @@ const mockedReleasesResult = [
     period_to: '2024-08-31',
     period_from: '2024-08-01',
     measuring_period: { title: 'august 2024', title_en: 'August 2024' },
+    variant: {
+      id: 1,
+      cancelled: false,
+    },
     frequency: {
       name: 'Måned',
       code: 'M',
@@ -1031,6 +1041,10 @@ const mockedReleasesResult = [
     period_to: '2024-12-31',
     period_from: '2024-01-01',
     measuring_period: { title: '2024', title_en: '2024' },
+    variant: {
+      id: 2,
+      cancelled: false,
+    },
     frequency: {
       name: 'År',
       code: 'Y',
@@ -1050,6 +1064,10 @@ const mockedReleasesResult = [
     period_to: '2026-06-30',
     period_from: '2026-01-01',
     measuring_period: { title: '1. halvår 2026', title_en: 'first half of 2026' },
+    variant: {
+      id: 3,
+      cancelled: false,
+    },
     frequency: {
       name: 'Halvår',
       code: 'H',
