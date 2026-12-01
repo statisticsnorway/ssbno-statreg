@@ -198,20 +198,37 @@ export async function getVariantReleases(
 export async function getLatestReleases(prisma: ReleasePrisma): Promise<ReleaseListingResponse> {
   const now = new Date()
 
+  const where: Prisma.ReleaseWhereInput = {
+    archived: false,
+    cancelled: false,
+    desk_appoval_status: ApprovalStatus.ACCEPTED,
+    publish_time: {
+      lte: now,
+    },
+    variant: {
+      cancelled: false,
+      statistic: {
+        status: 'A',
+      },
+    },
+  }
+
+  const latestByVariant = await prisma.release.groupBy({
+    by: ['variant_id'],
+    where,
+    _max: {
+      publish_time: true,
+    },
+  })
+
   const releases = await prisma.release.findMany({
     where: {
-      archived: false,
-      cancelled: false,
-      desk_appoval_status: ApprovalStatus.ACCEPTED,
-      publish_time: {
-        lte: now,
-      },
-      variant: {
-        cancelled: false,
-        statistic: {
-          status: 'A',
-        },
-      },
+      ...where,
+      OR: latestByVariant.flatMap(({ variant_id, _max }) =>
+        _max.publish_time
+          ? [{ variant_id, publish_time: _max.publish_time }]
+          : []
+      ),
     },
     select: {
       id: true,
