@@ -225,9 +225,7 @@ export async function getLatestReleases(prisma: ReleasePrisma): Promise<ReleaseL
     where: {
       ...where,
       OR: latestByVariant.flatMap(({ variant_id, _max }) =>
-        _max.publish_time
-          ? [{ variant_id, publish_time: _max.publish_time }]
-          : []
+        _max.publish_time ? [{ variant_id, publish_time: _max.publish_time }] : []
       ),
     },
     select: {
@@ -267,7 +265,7 @@ export async function getLatestReleases(prisma: ReleasePrisma): Promise<ReleaseL
     orderBy: { publish_time: 'desc' },
   })
 
-  const releasesByVariant = new Map<number, typeof releases[0]>()
+  const releasesByVariant = new Map<number, (typeof releases)[0]>()
 
   for (const release of releases) {
     const variantId = release.variant.id
