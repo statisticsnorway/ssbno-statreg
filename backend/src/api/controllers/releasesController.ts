@@ -16,7 +16,7 @@ import { isNumber, ensureString, ensureStringArray, ensureRequiredFieldsExists, 
 import { StatregError } from '@/lib/statregError'
 
 export default function releasesController(router: Router) {
-  router.get('/releases/latest', skipAuth, async (req, res) => {
+  router.get('/releases/latest', skipAuth, async (_req, res) => {
     try {
       const data = await getLatestReleases(prisma)
       res.json(data)
