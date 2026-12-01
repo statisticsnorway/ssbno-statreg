@@ -204,9 +204,9 @@ export default function EditStatistic() {
       setSelectedRelation(
         typeof nextStatistic.relation?.id === 'number' && nextStatistic.relation.shortname
           ? {
-            label: nextStatistic.relation.shortname,
-            value: nextStatistic.relation.shortname,
-          }
+              label: nextStatistic.relation.shortname,
+              value: nextStatistic.relation.shortname,
+            }
           : null
       )
       setStatus((nextStatistic.status?.code as EditableStatisticStatus) ?? '')
@@ -221,7 +221,7 @@ export default function EditStatistic() {
       setCreatedVariants(nextStatistic.variants ?? [])
       setRegionLevelValues(
         nextStatistic.statistic_region_levels?.flatMap((regionLevel) => (regionLevel.code ? [regionLevel.code] : [])) ??
-        []
+          []
       )
       setErrors({})
 

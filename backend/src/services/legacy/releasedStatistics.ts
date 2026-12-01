@@ -82,7 +82,8 @@ async function loadReleasedStatistics(prisma: Pick<ExtendedPrismaClient, 'statis
         status: statistic.status,
         regionalLevels: statistic.statistic_region_levels
           .map(({ region_level }) => region_level.name)
-          .sort((a, b) => (REGIONAL_LEVEL_ORDER[a] ?? Infinity) - (REGIONAL_LEVEL_ORDER[b] ?? Infinity))          .join(';'),
+          .sort((a, b) => (REGIONAL_LEVEL_ORDER[a] ?? Infinity) - (REGIONAL_LEVEL_ORDER[b] ?? Infinity))
+          .join(';'),
         variants: statistic.variants
           .map((variant) => legacyVariantLabel(variant.frequency.name, variant.revision, variant.level_of_detail))
           .join(';'),
@@ -104,7 +105,4 @@ function legacyVariantLabel(frequency: string, revisionCode: string, detail: str
   return !revision || revision === 'Ingen' ? frequency : `${frequency}, ${revision.toLowerCase()}`
 }
 
-export const listReleasedStatistics = deduplicateLegacyRequests(
-  loadReleasedStatistics,
-  () => 'statistics'
-)
+export const listReleasedStatistics = deduplicateLegacyRequests(loadReleasedStatistics, () => 'statistics')
