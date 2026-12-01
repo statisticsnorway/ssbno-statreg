@@ -81,7 +81,6 @@ async function loadReleasedPublications(
   }
 }
 
-export const listReleasedPublications = deduplicateLegacyRequests(
-  loadReleasedPublications,
-  (from, to) => JSON.stringify([from || null, to || null])
+export const listReleasedPublications = deduplicateLegacyRequests(loadReleasedPublications, (from, to) =>
+  JSON.stringify([from || null, to || null])
 )

@@ -88,11 +88,7 @@ function getAuditLogBatches(
 function toReleaseVersion(entry: Prisma.AuditLogGetPayload<null>): Version {
   const version = auditlogEntryToVersion(entry)
 
-  if (
-    entry.property_name === 'tidspunkt' &&
-    entry.old_value !== null &&
-    entry.new_value !== null
-  ) {
+  if (entry.property_name === 'tidspunkt' && entry.old_value !== null && entry.new_value !== null) {
     return {
       ...version,
       changed_values: [
@@ -114,10 +110,7 @@ function toReleaseVersion(entry: Prisma.AuditLogGetPayload<null>): Version {
   }
 }
 
-function attachReleaseComments(
-  versionsById: Map<number, Version[]>,
-  commentsByChange: Map<string, string>
-) {
+function attachReleaseComments(versionsById: Map<number, Version[]>, commentsByChange: Map<string, string>) {
   for (const [objectId, versions] of versionsById) {
     for (const version of versions) {
       const key = `${objectId}:${version.changed_at}`
@@ -143,13 +136,9 @@ function collectAuditVersion(
     return
   }
 
-  const version = isRelease
-    ? toReleaseVersion(entry)
-    : auditlogEntryToVersion(entry)
+  const version = isRelease ? toReleaseVersion(entry) : auditlogEntryToVersion(entry)
 
-  const changes = version.changed_values?.filter(
-    (change) => fields.includes(change.field_name)
-  )
+  const changes = version.changed_values?.filter((change) => fields.includes(change.field_name))
 
   if (!changes?.length) return
 
@@ -173,13 +162,7 @@ export async function getVersionsByObjectIds(
     for (const entry of entries) {
       if (!objectIds.has(entry.persisted_object_id)) continue
 
-      collectAuditVersion(
-        entry,
-        fields,
-        versionsById,
-        commentsByChange,
-        isRelease
-      )
+      collectAuditVersion(entry, fields, versionsById, commentsByChange, isRelease)
     }
   }
 

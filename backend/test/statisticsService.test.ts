@@ -780,27 +780,27 @@ describe('statisticService', () => {
 
       await asyncLocalStorage.run({ isAdmin: true }, () =>
         createStatistic(
-        prismaMock,
-        'kpi',
-        {
-          name: 'Konsumprisindeksen',
-          name_en: 'Consumer price index',
-          division: '104',
-          first_released_at: '2024-04-01',
-          main_language: 'nb',
-          status: { code: 'K' },
-          variants: [
-            {
-              frequency: {
-                code: 'M',
+          prismaMock,
+          'kpi',
+          {
+            name: 'Konsumprisindeksen',
+            name_en: 'Consumer price index',
+            division: '104',
+            first_released_at: '2024-04-01',
+            main_language: 'nb',
+            status: { code: 'K' },
+            variants: [
+              {
+                frequency: {
+                  code: 'M',
+                },
+                revision: {
+                  code: 'I',
+                },
               },
-              revision: {
-                code: 'I',
-              },
-            },
-          ],
-        },
-        now
+            ],
+          },
+          now
         )
       )
 
@@ -861,28 +861,28 @@ describe('statisticService', () => {
 
       await asyncLocalStorage.run({ isAdmin: true }, () =>
         createStatistic(
-        prismaMock,
-        'kpi',
-        {
-          name: 'Konsumprisindeksen',
-          name_en: 'Consumer price index',
-          division: '104',
-          first_released_at: '2024-04-01',
-          main_language: 'nb',
-          status: { code: 'A' },
-          contacts: ['bcd@ssb.no'],
-          variants: [
-            {
-              frequency: {
-                code: 'M',
+          prismaMock,
+          'kpi',
+          {
+            name: 'Konsumprisindeksen',
+            name_en: 'Consumer price index',
+            division: '104',
+            first_released_at: '2024-04-01',
+            main_language: 'nb',
+            status: { code: 'A' },
+            contacts: ['bcd@ssb.no'],
+            variants: [
+              {
+                frequency: {
+                  code: 'M',
+                },
+                revision: {
+                  code: 'I',
+                },
               },
-              revision: {
-                code: 'I',
-              },
-            },
-          ],
-        },
-        now
+            ],
+          },
+          now
         )
       )
 
