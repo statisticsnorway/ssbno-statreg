@@ -22,5 +22,5 @@
     "forceConsistentCasingInFileNames": true
   },
   "include": ["src", "test", "plugins", "prisma.config.ts"],
-  "exclude": ["src/scripts"]
+  "exclude": ["src/scripts", "test/performance"]
 }
