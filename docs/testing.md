@@ -49,3 +49,7 @@ If you want to run it without the prompt:
 ```sh
 pnpm run test:integration:local:force
 ```
+
+## Performance testing
+
+Performance and load is described in a [separate document](../backend/test/performance/LOAD_TEST.md) - load testing is not ran together with our other test suites. 
