@@ -1,0 +1,22 @@
+apiVersion: nais.io/v1
+kind: Naisjob
+metadata:
+  labels:
+    team: ssbno-developers
+  name: ssbno-statreg-migrate-{{ deployment }}
+  namespace: ssbno
+spec:
+  image: '{{ image }}'
+  command:
+    - /app/backend/entrypoint.sh
+    - pnpm
+    - run
+    - db:deploy
+  uses:
+    postgres:
+      - name: statreg-api-db
+        role: admin
+  backoffLimit: 0
+  activeDeadlineSeconds: 600
+  ttl: 24h
+  ttlSecondsAfterFinished: 86400

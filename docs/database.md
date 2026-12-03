@@ -23,6 +23,25 @@ pnpm --filter backend exec prisma migrate
 
 For local development database url is provided in a file named ".env" located in the root directory of the project. See example in [.env.example](../.env.example) in root folder.
 
+### Deployment migrations
+
+The test, production release, and production branch workflows run migrations before deploying the application. They use the [migration action](../.github/actions/migrate/action.yml) and [Nais Job manifest](../.nais/migrate.yaml) with the exact application image.
+
+Each workflow attempt creates a one-off Job named `ssbno-statreg-migrate-<run_id>-<run_attempt>`. The Job explicitly invokes the container entrypoint to configure the Nais PostgreSQL TLS credentials, then runs `pnpm run db:deploy` with the database's `admin` role. It does not need the application's login secrets or external API access.
+
+Nais reports Job deployment success when the run is created, not when it finishes. The action therefore checks that specific Job's run until it succeeds. A failed migration, monitoring error, or timeout fails the workflow and prevents application rollout. The migration has a 10-minute execution deadline and no automatic retries; completed Jobs and their Nais resources expire after 24 hours.
+
+Application container starts and restarts only run `pnpm run start`; they no longer run migrations. Do not deploy the application manifest directly when migrations are pending. Existing application replicas remain running during migrations, so schema changes must remain compatible with the previous application version. Rolling back an image does not roll back database migrations.
+
+To inspect an unsuccessful migration, substitute its workflow run ID, attempt, and environment:
+
+```bash
+nais job run list ssbno-statreg-migrate-<run_id>-<run_attempt> --team ssbno --environment <test|prod>
+nais job log ssbno-statreg-migrate-<run_id>-<run_attempt> --team ssbno --environment <test|prod>
+```
+
+After resolving the cause, re-run the workflow. A new attempt creates a new Job; Prisma skips migrations already applied. Failed migrations may require Prisma's documented recovery procedure before retrying.
+
 ### Audit logging
 
 We need to keep an audit trail of all creations and alterations on most of our data tables. We need to register who made the changes, when and what was changed. This is done with Prisma middleware, which interrupts each create, update and delete action.
