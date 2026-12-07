@@ -546,7 +546,6 @@ paths:
         - $ref: '#/components/parameters/Pagination_count'
         - $ref: '#/components/parameters/Shortname_filter'
         - $ref: '#/components/parameters/Contact_filter'
-        - $ref: '#/components/parameters/Statistic_name_filter'
         - $ref: '#/components/parameters/Sort'
       responses:
         '200':
