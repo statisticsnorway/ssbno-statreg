@@ -1,5 +1,6 @@
-import http from 'k6/http'
 // @ts-expect-error This import is used by K6, it handles this import.
+import http from 'k6/http'
+// @ts-expect-error This import is used by K6, this file is not built or used in tests.
 import { URLSearchParams } from 'https://jslib.k6.io/url/1.0.0/index.js'
 import { sleep, check } from 'k6'
 // @ts-expect-error This import is used by K6, this file is not built or used in tests.
@@ -17,8 +18,11 @@ const rangeStart = isoDate(new Date(now - 365 * DAY_MS))
 const rangeEnd = isoDate(new Date(now))
 
 export const options = {
-  vus: 10,
-  duration: '30s',
+  stages: [
+    { duration: '5m', target: 100 }, // Ramp-up traffic to 100 users over 5 minutes
+    { duration: '60m', target: 100 }, // Keep traffic statically at 100 users for 1 hour
+    { duration: '5m', target: 0 }, // Ramp-down over 5 minutes
+  ],
 }
 
 export default function () {
@@ -34,6 +38,7 @@ export default function () {
   check(res, {
     'status is 200': (r) => r.status === 200,
     'body has releases array': (r) => Array.isArray((r.json() as ReleasesResponse).releases),
+    'Response time is less than 3 seconds': (r) => r.timings.duration < 3000,
   })
   sleep(1)
 }
