@@ -317,7 +317,12 @@ export default function ListReleases() {
         </Field>
         <RowCountSelect selectedRowCount={rowCount} updateRowCount={updateRowCount} />
       </div>
-      {blockedDateMessage && <Paragraph role='status'>{blockedDateMessage}</Paragraph>}
+      {blockedDateMessage && (
+        <Paragraph role='status'>
+          {releases.length > 0 ? <b>Datoen er sperret for nye publiseringer:</b> : <b>Datoen er sperret:</b>}
+          {blockedDateMessage}
+        </Paragraph>
+      )}
       {releases.length > 0 ? (
         <PaginatedReleasesTable
           start={start}
@@ -328,8 +333,10 @@ export default function ListReleases() {
           sortBy={sortQuery ?? undefined}
           setSortBy={onSortChange}
         />
+      ) : !blockedDateMessage ? (
+        <Paragraph role='status'>Foreløpig ingen meldte publiseringer for valgt dato.</Paragraph>
       ) : (
-        'Foreløpig ingen meldte publiseringer for valgt dato.'
+        ''
       )}
     </>
   )

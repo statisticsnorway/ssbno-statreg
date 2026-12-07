@@ -6,12 +6,11 @@ import {
   type CalenderDate,
 } from '@ssbno-statreg/shared'
 
-export function getBlockedDateMessage(day: CalenderDate[string] | undefined, hasReleases: boolean): string {
+export function getBlockedDateMessage(day: CalenderDate[string] | undefined): string {
   if (day?.status !== 'BLOCKED') return ''
 
-  const prefix = hasReleases ? 'Datoen er sperret for nye publiseringer' : 'Datoen er sperret'
   const comment = day.blocked_comment?.trim()
-  return comment ? `${prefix}: ${comment}, kontakt desken@ssb.no for help.` : `${prefix}.`
+  return comment ? ` ${comment}, kontakt desken@ssb.no for hjelp.` : ''
 }
 
 export function formatDateTime(publishTime: string | undefined, timeZone?: string): string {

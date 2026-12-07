@@ -23,25 +23,14 @@ describe('utils', () => {
     test.each([undefined, { status: 'NONE' }, { status: 'FEW' }])(
       'omits the notice for an unblocked day: %j',
       (day) => {
-        expect(getBlockedDateMessage(day, false)).toBe('')
+        expect(getBlockedDateMessage(day)).toBe('')
       }
     )
 
-    test.each([undefined, '', '   '])('uses the short notice when the comment is %j', (blocked_comment) => {
-      expect(getBlockedDateMessage({ status: 'BLOCKED', blocked_comment }, false)).toBe('Datoen er sperret.')
-    })
-
     test('includes the blocking reason and help address', () => {
-      expect(getBlockedDateMessage({ status: 'BLOCKED', blocked_comment: 'Editorial meeting' }, false)).toBe(
-        'Datoen er sperret: Editorial meeting, kontakt desken@ssb.no for help.'
+      expect(getBlockedDateMessage({ status: 'BLOCKED', blocked_comment: 'Desken har seksjonmøte' })).toBe(
+        ' Desken har seksjonmøte, kontakt desken@ssb.no for hjelp.'
       )
-    })
-
-    test('clarifies that only new publications are blocked when releases exist', () => {
-      expect(getBlockedDateMessage({ status: 'BLOCKED', blocked_comment: 'Editorial meeting' }, true)).toBe(
-        'Datoen er sperret for nye publiseringer: Editorial meeting, kontakt desken@ssb.no for help.'
-      )
-      expect(getBlockedDateMessage({ status: 'BLOCKED' }, true)).toBe('Datoen er sperret for nye publiseringer.')
     })
   })
 
