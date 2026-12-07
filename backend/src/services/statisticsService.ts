@@ -68,12 +68,14 @@ export async function getFilteredStatistics(
     count = 10,
     filterByShortnames,
     filterByContactPrincipalName,
+    filterByStatisticName,
     sort,
   }: {
     start?: number
     count?: number
     filterByShortnames?: string[]
     filterByContactPrincipalName?: string[]
+    filterByStatisticName?: string
     sort?: string
   },
   prisma: StatisticPrisma
@@ -83,7 +85,11 @@ export async function getFilteredStatistics(
     : undefined
 
   const where = await buildStatisticFilter(
-    { filterByShortnames: safeFilterByShortnames, filterByContactPrincipalName },
+    {
+      filterByShortnames: safeFilterByShortnames,
+      filterByContactPrincipalName,
+      filterByStatisticName: sanitize(filterByStatisticName ?? ''),
+    },
     prisma
   )
 
@@ -104,7 +110,8 @@ export async function buildStatisticFilter(
   {
     filterByShortnames,
     filterByContactPrincipalName,
-  }: { filterByShortnames?: string[]; filterByContactPrincipalName?: string[] },
+    filterByStatisticName,
+  }: { filterByShortnames?: string[]; filterByContactPrincipalName?: string[]; filterByStatisticName?: string },
   prisma: StatisticPrisma
 ) {
   if (filterByShortnames?.length) {
@@ -118,6 +125,9 @@ export async function buildStatisticFilter(
           name: shortname,
         },
       })),
+    }),
+    ...(filterByStatisticName && {
+      OR: { name: filterByStatisticName },
     }),
     ...(filterByContactPrincipalName?.length && {
       responsiblePersons: {

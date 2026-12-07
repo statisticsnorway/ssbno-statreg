@@ -208,6 +208,11 @@ export interface paths {
            */
           contact?: components['parameters']['Contact_filter']
           /**
+           * @description Filter by one statistic name.
+           * @example Konsumprisindeksen
+           */
+          name?: components['parameters']['Statistic_name_filter']
+          /**
            * @description Sorting fields separated by comma. Default order is Ascending (ASC), minus(-) should be used in front of field name for Descending (DESC) order.
            * @example -publish_time
            */
@@ -1241,6 +1246,11 @@ export interface components {
      * @example abc,xyz
      */
     Contact_filter: string
+    /**
+     * @description Filter by one statistic name.
+     * @example Konsumprisindeksen
+     */
+    Statistic_name_filter: string
   }
   requestBodies: never
   headers: never

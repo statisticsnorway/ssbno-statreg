@@ -38,9 +38,10 @@ export default function statisticsController(router: Router) {
       const sort = ensureString(req.query.sort as string) || undefined
       const filterByShortnames = ensureStringArray(req.query.shortname as string)
       const filterByContactPrincipalName = ensureStringArray(req.query.contact as string)
+      const filterByStatisticName = ensureString(req.query.name as string) || undefined
 
       const data = await getFilteredStatistics(
-        { start, count, filterByShortnames, filterByContactPrincipalName, sort },
+        { start, count, filterByShortnames, filterByContactPrincipalName, filterByStatisticName, sort },
         prisma
       )
       res.json(data)
