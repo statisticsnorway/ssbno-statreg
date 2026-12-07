@@ -75,6 +75,13 @@ components:
       example: 'abc,xyz'
       schema:
         type: string
+    Statistic_name_filter:
+      in: query
+      name: name
+      description: Filter by exact statistic name(s). Repeat the parameter for several names (max 50), since names may contain commas.
+      example: 'Konsumprisindeksen, Arbeidskraftundersøkelsen, sesongjustert'
+      schema:
+        type: string
 
   responses:
     Error:
@@ -546,6 +553,7 @@ paths:
         - $ref: '#/components/parameters/Pagination_count'
         - $ref: '#/components/parameters/Shortname_filter'
         - $ref: '#/components/parameters/Contact_filter'
+        - $ref: '#/components/parameters/Statistic_name_filter'
         - $ref: '#/components/parameters/Sort'
       responses:
         '200':
