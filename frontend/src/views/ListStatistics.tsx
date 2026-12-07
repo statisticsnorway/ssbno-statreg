@@ -18,13 +18,15 @@ import { useAuth } from '../context/AuthContext'
 import { RowCountSelect } from '../components/RowCountSelect'
 import { ErrorAlert } from '../components/ErrorAlert'
 
+const DEFAULT_SORT = 'name'
+
 export default function ListStatistics() {
   const location = useLocation()
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const shortnameQuery = searchParams.get('shortname')
   const contactQuery = searchParams.get('contact')
-  const sortQuery = searchParams.get('sort')
+  const sortQuery = searchParams.get('sort') || DEFAULT_SORT
   const [count, setCount] = useState(20)
   const [start, setStart] = useState(0)
   const [total, setTotal] = useState(0)
@@ -93,7 +95,7 @@ export default function ListStatistics() {
     count: number,
     shortnameQuery: string | null,
     contactQuery: string | null,
-    sortQuery: string | null
+    sortQuery: string
   ) => {
     const filter = {
       ...(shortnameQuery && {
@@ -104,14 +106,8 @@ export default function ListStatistics() {
       }),
     }
 
-    const sort = {
-      ...(sortQuery && {
-        sort: sortQuery,
-      }),
-    }
-
     const { data, error } = await client.GET('/statistics', {
-      params: { query: { start, count, ...sort, ...filter } },
+      params: { query: { start, count, sort: sortQuery, ...filter } },
     })
 
     if (error) {
@@ -176,7 +172,8 @@ export default function ListStatistics() {
   function onSortChange(newSortBy: string) {
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev)
-      if (newSortBy) {
+      // Clearing the sort falls back to the default, which is kept out of the URL
+      if (newSortBy && newSortBy !== DEFAULT_SORT) {
         next.set('sort', newSortBy)
       } else {
         next.delete('sort')
@@ -227,7 +224,7 @@ export default function ListStatistics() {
           start={start}
           count={count}
           total={total}
-          sortBy={sortQuery ?? ''}
+          sortBy={sortQuery}
           onSortChange={onSortChange}
           statistics={statistics}
           setCurrentPage={updateCurrentPage}
