@@ -100,7 +100,7 @@ export default function ListStatistics() {
   }
 
   useEffect(() => {
-    fetchStatistics(start, count, shortnameQuery, contactQuery, statisticNameQuery, sortQuery)
+    void fetchStatistics(start, count, shortnameQuery, contactQuery, statisticNameQuery, sortQuery)
   }, [start, count, shortnameQuery, contactQuery, statisticNameQuery, sortQuery])
 
   useEffect(() => {
@@ -170,7 +170,7 @@ export default function ListStatistics() {
       setOptionsStatus('loaded')
     }
 
-    fetchFilterOptions()
+    void fetchFilterOptions()
   }, [optionsStatus])
 
   function updateRowCount(newCount: number) {
