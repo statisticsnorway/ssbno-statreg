@@ -276,15 +276,19 @@ export default function ListReleases() {
         </Field>
         <RowCountSelect selectedRowCount={rowCount} updateRowCount={updateRowCount} />
       </div>
-      <PaginatedReleasesTable
-        start={start}
-        count={rowCount}
-        total={total}
-        releases={releases}
-        setCurrentPage={setCurrentPage}
-        sortBy={sortQuery ?? undefined}
-        setSortBy={onSortChange}
-      />
+      {releases.length > 0 ? (
+        <PaginatedReleasesTable
+          start={start}
+          count={rowCount}
+          total={total}
+          releases={releases}
+          setCurrentPage={setCurrentPage}
+          sortBy={sortQuery ?? undefined}
+          setSortBy={onSortChange}
+        />
+      ) : (
+        'Foreløpig ingen meldte publiseringer for valgt dato.'
+      )}
     </>
   )
 }
