@@ -999,6 +999,8 @@ export interface components {
       [key: string]: {
         /** @description Can be one of "blocked", "none", "few", "many", "full" */
         status: string
+        /** @description Manual blocking reason or holiday name, when available for a blocked date. */
+        blocked_comment?: string
       }
     }
     Contact: {

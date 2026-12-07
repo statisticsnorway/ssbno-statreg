@@ -11,6 +11,7 @@ import {
   getPublishTimeFilterForDate,
   toggleSort,
   getSortDirection,
+  getBlockedDateMessage,
 } from '../src/lib/utils'
 
 const timeZone = 'Europe/Oslo'
@@ -18,6 +19,32 @@ beforeEach(() => vi.useFakeTimers())
 afterEach(() => vi.useRealTimers())
 
 describe('utils', () => {
+  describe('getBlockedDateMessage', () => {
+    test.each([undefined, { status: 'NONE' }, { status: 'FEW' }])(
+      'omits the notice for an unblocked day: %j',
+      (day) => {
+        expect(getBlockedDateMessage(day, false)).toBe('')
+      }
+    )
+
+    test.each([undefined, '', '   '])('uses the short notice when the comment is %j', (blocked_comment) => {
+      expect(getBlockedDateMessage({ status: 'BLOCKED', blocked_comment }, false)).toBe('Datoen er sperret.')
+    })
+
+    test('includes the blocking reason and help address', () => {
+      expect(getBlockedDateMessage({ status: 'BLOCKED', blocked_comment: 'Editorial meeting' }, false)).toBe(
+        'Datoen er sperret: Editorial meeting, kontakt desken@ssb.no for help.'
+      )
+    })
+
+    test('clarifies that only new publications are blocked when releases exist', () => {
+      expect(getBlockedDateMessage({ status: 'BLOCKED', blocked_comment: 'Editorial meeting' }, true)).toBe(
+        'Datoen er sperret for nye publiseringer: Editorial meeting, kontakt desken@ssb.no for help.'
+      )
+      expect(getBlockedDateMessage({ status: 'BLOCKED' }, true)).toBe('Datoen er sperret for nye publiseringer.')
+    })
+  })
+
   describe('formatDateTime', () => {
     test('returns "-" when publishTime is undefined', () => {
       const result = formatDateTime(undefined)

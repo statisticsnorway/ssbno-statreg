@@ -136,9 +136,14 @@ describe('calendarService  ', () => {
     })
 
     test('uses blocked date data when a date is blocked', async () => {
-      getBlockedDatesInPeriodMock.mockResolvedValueOnce({ '2024-06-02': { status: 'BLOCKED' } })
+      getBlockedDatesInPeriodMock.mockResolvedValueOnce({
+        '2024-06-02': { status: 'BLOCKED', blocked_comment: 'Desken er på seksjonsmøte' },
+      })
       const result = await getDateStatusForRange(prismaMock, '2024-06-01', '2024-06-02')
-      expect(result).toStrictEqual({ '2024-06-01': { status: 'NONE' }, '2024-06-02': { status: 'BLOCKED' } })
+      expect(result).toStrictEqual({
+        '2024-06-01': { status: 'NONE' },
+        '2024-06-02': { status: 'BLOCKED', blocked_comment: 'Desken er på seksjonsmøte' },
+      })
     })
 
     test('returns a result entry for every date in the range (inclusive)', async () => {

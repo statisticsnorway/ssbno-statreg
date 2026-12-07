@@ -40,18 +40,23 @@ export async function getBlockedDatesInPeriod(from: Date, to: Date, prisma: Cale
         lte: to,
       },
     },
-    select: { day: true },
+    select: { day: true, comment: true },
   })
 
-  const manuallyBlockedKeys = new Set(manuallyBlockedDates.map(({ day }) => getDateOnlyAsString(day)))
+  const manuallyBlockedComments = new Map(
+    manuallyBlockedDates.map(({ day, comment }) => [getDateOnlyAsString(day), comment])
+  )
 
   const blockedDates: CalenderDate = {}
 
   const d = new Date(from)
   while (d <= to) {
     const key = getDateOnlyAsString(d)
-    if (manuallyBlockedKeys.has(key) || isDateAutoBlocked(key)) {
-      blockedDates[key] = { status: 'BLOCKED' }
+    if (manuallyBlockedComments.has(key) || isDateAutoBlocked(key)) {
+      const comment =
+        manuallyBlockedComments.get(key) ??
+        getHolidays(d.getUTCFullYear()).find((holiday) => holiday.date === key)?.blocked_comment
+      blockedDates[key] = { status: 'BLOCKED', ...(comment && { blocked_comment: comment }) }
     }
     d.setUTCDate(d.getUTCDate() + 1)
   }

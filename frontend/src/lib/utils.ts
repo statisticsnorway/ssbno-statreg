@@ -1,4 +1,18 @@
-import { RevisionNames, type StatisticDetails, type Contact, type Variant } from '@ssbno-statreg/shared'
+import {
+  RevisionNames,
+  type StatisticDetails,
+  type Contact,
+  type Variant,
+  type CalenderDate,
+} from '@ssbno-statreg/shared'
+
+export function getBlockedDateMessage(day: CalenderDate[string] | undefined, hasReleases: boolean): string {
+  if (day?.status !== 'BLOCKED') return ''
+
+  const prefix = hasReleases ? 'Datoen er sperret for nye publiseringer' : 'Datoen er sperret'
+  const comment = day.blocked_comment?.trim()
+  return comment ? `${prefix}: ${comment}, kontakt desken@ssb.no for help.` : `${prefix}.`
+}
 
 export function formatDateTime(publishTime: string | undefined, timeZone?: string): string {
   if (!publishTime) return '-'

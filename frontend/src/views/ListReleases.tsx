@@ -14,11 +14,17 @@ import {
 import { ArrowLeftIcon, ArrowRightIcon, CalendarIcon, QuestionmarkCircleIcon } from '@navikt/aksel-icons'
 import { DatePicker, DatePickerColorLegend, DatePickerStatusColors } from '../components/DatePicker'
 import { PaginatedReleasesTable } from '../components/ReleasesTable'
-import { formatDate, getFirstDayOfNthMonth, getPublishTimeFilterForDate } from '../lib/utils'
+import {
+  formatDate,
+  getBlockedDateMessage,
+  getDateOnlyAsString,
+  getFirstDayOfNthMonth,
+  getPublishTimeFilterForDate,
+} from '../lib/utils'
 import client from '../api'
 
 import './ListReleases.css'
-import type { ReleaseListing, ShortnameListing } from '@ssbno-statreg/shared'
+import type { CalenderDate, ReleaseListing, ShortnameListing } from '@ssbno-statreg/shared'
 import { RowCountSelect } from '../components/RowCountSelect'
 import { useAuth } from '../context/AuthContext'
 import { ErrorAlert } from '../components/ErrorAlert'
@@ -51,11 +57,13 @@ export default function ListReleases() {
   const [shortnames, setShortnames] = useState<ShortnameListing[]>([])
   const [apiError, setApiError] = useState<string[]>([])
   const [calendarApiError, setCalendarApiError] = useState<string>('')
+  const [selectedCalendarDates, setSelectedCalendarDates] = useState<CalenderDate>({})
 
   const selectedDate = useMemo(
     () => (publishTimeAfterQuery ? new Date(publishTimeAfterQuery) : undefined),
     [publishTimeAfterQuery]
   )
+  const selectedDateKey = getDateOnlyAsString(selectedDate)
 
   const selectedShortnames = useMemo<SuggestionItem[]>(() => {
     if (!shortnamesQuery) return []
@@ -83,12 +91,16 @@ export default function ListReleases() {
   )
 
   useEffect(() => {
+    let active = true
+
     async function fetchReleases() {
       const { data, error } = await client.GET('/releases', {
         params: {
           query: releaseQuery,
         },
       })
+
+      if (!active) return
 
       if (error) {
         setApiError((prev) => [...prev, error.message])
@@ -99,7 +111,35 @@ export default function ListReleases() {
       setTotal(data.total ?? 0)
     }
     fetchReleases()
+    return () => {
+      active = false
+    }
   }, [releaseQuery])
+
+  useEffect(() => {
+    if (!selectedDateKey) return
+    let active = true
+
+    async function fetchSelectedCalendarDate() {
+      const { data, error } = await client.GET('/calendar', {
+        params: { query: { fromDate: selectedDateKey, toDate: selectedDateKey } },
+      })
+
+      if (!active) return
+
+      if (error) {
+        setApiError((prev) => [...prev, `Calendar error: ${error.message}`])
+        return
+      }
+
+      setSelectedCalendarDates(data)
+    }
+
+    fetchSelectedCalendarDate()
+    return () => {
+      active = false
+    }
+  }, [selectedDateKey])
 
   useEffect(() => {
     async function fetchShortnames() {
@@ -214,6 +254,7 @@ export default function ListReleases() {
   }
 
   const errorsCombined = [...apiError, calendarApiError].filter(Boolean)
+  const blockedDateMessage = getBlockedDateMessage(selectedCalendarDates[selectedDateKey], total > 0)
 
   return (
     <>
@@ -276,6 +317,7 @@ export default function ListReleases() {
         </Field>
         <RowCountSelect selectedRowCount={rowCount} updateRowCount={updateRowCount} />
       </div>
+      {blockedDateMessage && <Paragraph role='status'>{blockedDateMessage}</Paragraph>}
       {releases.length > 0 ? (
         <PaginatedReleasesTable
           start={start}

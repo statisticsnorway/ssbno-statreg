@@ -25,7 +25,7 @@ describe('calendarController ', () => {
     const response = await request(app).get('/api/calendar').query({ fromDate: '2026-05-25', toDate: '2026-05-31' })
     expect(response.status).toBe(200)
     expect(response.body).toStrictEqual({
-      '2026-05-25': { status: 'BLOCKED' },
+      '2026-05-25': { status: 'BLOCKED', blocked_comment: 'Andre pinsedag' },
       '2026-05-26': { status: 'FEW' },
       '2026-05-27': { status: 'NONE' },
       '2026-05-28': { status: 'NONE' },
@@ -48,7 +48,7 @@ describe('calendarController ', () => {
     // GET calendar before delete to check that date is blocked
     const calendarBefore = await request(app).get('/api/calendar').query({ fromDate: date, toDate: date })
     expect(calendarBefore.status).toBe(200)
-    expect(calendarBefore.body[date]).toStrictEqual({ status: 'BLOCKED' })
+    expect(calendarBefore.body[date]).toStrictEqual({ status: 'BLOCKED', blocked_comment: 'Integration test' })
 
     // GET blocked dates before delete to check that date is included
     const blockedBefore = await request(app).get('/api/calendar/blocked-release-days')
