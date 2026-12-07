@@ -156,7 +156,7 @@ export async function getStatistics(
     skip: start,
     take: count,
     where,
-    orderBy,
+    orderBy: orderBy ?? { name: 'asc' },
     select: {
       id: true,
       language: true,
