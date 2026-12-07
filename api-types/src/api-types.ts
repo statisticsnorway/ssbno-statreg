@@ -189,7 +189,10 @@ export interface paths {
       path?: never
       cookie?: never
     }
-    /** List of all statistics */
+    /**
+     * List of all statistics
+     * @description Filter by shortname or name, but not both. Contact filtering can be combined with either.
+     */
     get: {
       parameters: {
         query?: {
@@ -198,7 +201,7 @@ export interface paths {
           /** @description Maximum number of items returned */
           count?: components['parameters']['Pagination_count']
           /**
-           * @description Filter by shortname(s) separated by comma.
+           * @description Filter by shortname(s) separated by comma.  Cannot be combined with the statistic name filter (returns 400).
            * @example ferie,reise
            */
           shortname?: components['parameters']['Shortname_filter']
@@ -208,7 +211,7 @@ export interface paths {
            */
           contact?: components['parameters']['Contact_filter']
           /**
-           * @description Filter by one statistic name.
+           * @description Case-insensitive partial match on the statistic name. Cannot be combined with the shortname filter (returns 400).
            * @example Konsumprisindeksen
            */
           name?: components['parameters']['Statistic_name_filter']
@@ -522,7 +525,7 @@ export interface paths {
            */
           sort?: components['parameters']['Sort']
           /**
-           * @description Filter by shortname(s) separated by comma.
+           * @description Filter by shortname(s) separated by comma.  Cannot be combined with the statistic name filter (returns 400).
            * @example ferie,reise
            */
           shortname?: components['parameters']['Shortname_filter']
@@ -1232,7 +1235,7 @@ export interface components {
      */
     Sort: string
     /**
-     * @description Filter by shortname(s) separated by comma.
+     * @description Filter by shortname(s) separated by comma.  Cannot be combined with the statistic name filter (returns 400).
      * @example ferie,reise
      */
     Shortname_filter: string
@@ -1247,7 +1250,7 @@ export interface components {
      */
     Contact_filter: string
     /**
-     * @description Filter by one statistic name.
+     * @description Case-insensitive partial match on the statistic name. Cannot be combined with the shortname filter (returns 400).
      * @example Konsumprisindeksen
      */
     Statistic_name_filter: string

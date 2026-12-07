@@ -113,7 +113,11 @@ export async function buildStatisticFilter(
     filterByStatisticName,
   }: { filterByShortnames?: string[]; filterByContactPrincipalName?: string[]; filterByStatisticName?: string },
   prisma: StatisticPrisma
-) {
+): Promise<Prisma.StatisticWhereInput> {
+  if (filterByShortnames?.length && filterByStatisticName) {
+    throw new StatregError('Cannot filter by both shortname and name.', 400)
+  }
+
   if (filterByShortnames?.length) {
     await statisticsAsserts.assertFilteredShortnamesExist(filterByShortnames, prisma)
   }
@@ -127,7 +131,7 @@ export async function buildStatisticFilter(
       })),
     }),
     ...(filterByStatisticName && {
-      OR: { name: filterByStatisticName },
+      name: { contains: filterByStatisticName, mode: 'insensitive' },
     }),
     ...(filterByContactPrincipalName?.length && {
       responsiblePersons: {
