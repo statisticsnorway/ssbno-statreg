@@ -83,7 +83,10 @@ export async function getFilteredStatistics(
     : undefined
 
   const where = await buildStatisticFilter(
-    { filterByShortnames: safeFilterByShortnames, filterByContactPrincipalName },
+    {
+      filterByShortnames: safeFilterByShortnames,
+      filterByContactPrincipalName,
+    },
     prisma
   )
 
@@ -96,6 +99,12 @@ function parseStatisticSortQuery(sort?: string): Prisma.StatisticOrderByWithRela
   }
   if (sort === '-shortname') {
     return { shortname: { name: 'desc' } }
+  }
+  if (sort === 'name') {
+    return { name: 'asc' }
+  }
+  if (sort === '-name') {
+    return { name: 'desc' }
   }
   return undefined
 }
@@ -147,7 +156,7 @@ export async function getStatistics(
     skip: start,
     take: count,
     where,
-    orderBy,
+    orderBy: orderBy ?? { name: 'asc' },
     select: {
       id: true,
       language: true,

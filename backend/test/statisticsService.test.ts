@@ -131,14 +131,14 @@ describe('statisticService', () => {
       )
     })
 
-    test('uses undefined orderBy when invalid field is passed', async () => {
+    test.each([undefined, 'invalid_field'])('sorts by name ascending by default when sort is %s', async (sort) => {
       setStatisticsResult(mockStatisticsPrismaResult)
 
-      const result = await getFilteredStatistics({ sort: 'invalid_field' }, prismaMock)
+      const result = await getFilteredStatistics({ sort }, prismaMock)
 
       expect(result).toStrictEqual(mockedStatisticsResult)
 
-      expect(prismaMock.statistic.findMany).toHaveBeenCalledWith(expect.objectContaining({ orderBy: undefined }))
+      expect(prismaMock.statistic.findMany).toHaveBeenCalledWith(expect.objectContaining({ orderBy: { name: 'asc' } }))
     })
 
     test('returns empty list if no results', async () => {
