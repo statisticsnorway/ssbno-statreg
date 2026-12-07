@@ -177,22 +177,6 @@ describe('statisticService', () => {
       expect(prismaMock.statistic.count).toHaveBeenCalledWith({ where: {} })
     })
 
-    test('rejects combined shortname and name filters before querying the database', async () => {
-      await expect(
-        getFilteredStatistics(
-          { filterByShortnames: ['kpi'], filterByStatisticName: 'Energiregnskap og energibalanse' },
-          prismaMock
-        )
-      ).rejects.toMatchObject({
-        status: 400,
-        statregError: 'Cannot filter by both shortname and name.',
-      })
-
-      expect(statisticsAsserts.assertFilteredShortnamesExist).not.toHaveBeenCalled()
-      expect(prismaMock.statistic.findMany).not.toHaveBeenCalled()
-      expect(prismaMock.statistic.count).not.toHaveBeenCalled()
-    })
-
     describe('runs without error with different valid input combination: ', () => {
       test.each([
         {

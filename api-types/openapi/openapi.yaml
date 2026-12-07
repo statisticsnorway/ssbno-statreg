@@ -57,7 +57,7 @@ components:
     Shortname_filter:
       in: query
       name: shortname
-      description: Filter by shortname(s) separated by comma.  Cannot be combined with the statistic name filter (returns 400).
+      description: Filter by shortname(s) separated by comma.
       example: 'ferie,reise'
       schema:
         type: string
@@ -78,7 +78,7 @@ components:
     Statistic_name_filter:
       in: query
       name: name
-      description: Case-insensitive partial match on the statistic name. Cannot be combined with the shortname filter (returns 400).
+      description: Case-insensitive partial match on the statistic name. Cannot be combined with the shortname filter, if both are provided then shortname filter takes precedence.
       example: 'Konsumprisindeksen'
       schema:
         type: string
