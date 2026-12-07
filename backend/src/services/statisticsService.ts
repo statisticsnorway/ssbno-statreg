@@ -68,12 +68,14 @@ export async function getFilteredStatistics(
     count = 10,
     filterByShortnames,
     filterByContactPrincipalName,
+    filterByStatisticNames,
     sort,
   }: {
     start?: number
     count?: number
     filterByShortnames?: string[]
     filterByContactPrincipalName?: string[]
+    filterByStatisticNames?: string[]
     sort?: string
   },
   prisma: StatisticPrisma
@@ -81,9 +83,16 @@ export async function getFilteredStatistics(
   const safeFilterByShortnames = filterByShortnames?.length
     ? filterByShortnames.map((shortname) => sanitize(shortname))
     : undefined
+  const safeFilterByStatisticNames = filterByStatisticNames?.length
+    ? filterByStatisticNames.map((name) => sanitize(name))
+    : undefined
 
   const where = await buildStatisticFilter(
-    { filterByShortnames: safeFilterByShortnames, filterByContactPrincipalName },
+    {
+      filterByShortnames: safeFilterByShortnames,
+      filterByContactPrincipalName,
+      filterByStatisticNames: safeFilterByStatisticNames,
+    },
     prisma
   )
 
@@ -97,6 +106,12 @@ function parseStatisticSortQuery(sort?: string): Prisma.StatisticOrderByWithRela
   if (sort === '-shortname') {
     return { shortname: { name: 'desc' } }
   }
+  if (sort === 'name') {
+    return { name: 'asc' }
+  }
+  if (sort === '-name') {
+    return { name: 'desc' }
+  }
   return undefined
 }
 
@@ -104,7 +119,8 @@ export async function buildStatisticFilter(
   {
     filterByShortnames,
     filterByContactPrincipalName,
-  }: { filterByShortnames?: string[]; filterByContactPrincipalName?: string[] },
+    filterByStatisticNames,
+  }: { filterByShortnames?: string[]; filterByContactPrincipalName?: string[]; filterByStatisticNames?: string[] },
   prisma: StatisticPrisma
 ) {
   if (filterByShortnames?.length) {
@@ -125,6 +141,11 @@ export async function buildStatisticFilter(
           principalName: { in: filterByContactPrincipalName },
         },
       },
+    }),
+    ...(filterByStatisticNames?.length && {
+      OR: filterByStatisticNames.map((name) => ({
+        name,
+      })),
     }),
   }
 }
