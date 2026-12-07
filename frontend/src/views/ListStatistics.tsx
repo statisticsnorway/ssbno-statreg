@@ -32,7 +32,6 @@ export default function ListStatistics() {
   const [statistics, setStatistics] = useState<StatisticListing[]>([])
   const [shortnames, setShortnames] = useState<ShortnameListing[]>([])
   const [contacts, setContacts] = useState<Contact[]>([])
-  const [statisticNames, setStatisticNames] = useState<string[]>([])
   const [apiError, setApiError] = useState<string[]>([])
   const [optionsStatus, setOptionsStatus] = useState<'idle' | 'loading' | 'loaded'>('idle')
   const { auth } = useAuth()
@@ -41,7 +40,11 @@ export default function ListStatistics() {
   // Defer building the (potentially large) option lists until the user opens it.
   const deferredShortnames = useDeferredValue(shortnames, [])
   const deferredContacts = useDeferredValue(contacts, [])
-  const deferredStatisticsName = useDeferredValue(statisticNames, [])
+
+  const deferredStatisticsName = useMemo(
+    () => [...new Set(deferredShortnames.map(({ statistic_name }) => statistic_name).filter((name) => !!name))],
+    [deferredShortnames]
+  )
 
   const shortnameOptions = useMemo(
     () =>
@@ -143,7 +146,6 @@ export default function ListStatistics() {
     }
 
     setStatistics(data.statistics ?? [])
-    setStatisticNames(data.statistics?.map(({ name }) => name ?? '') ?? [])
     setTotal(data.total ?? 0)
   }
 
