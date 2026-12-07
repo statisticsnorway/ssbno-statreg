@@ -211,7 +211,7 @@ export interface paths {
            */
           contact?: components['parameters']['Contact_filter']
           /**
-           * @description Case-insensitive partial match on the statistic name. Cannot be combined with the shortname filter, if both are provided then shortname filter takes precedence.
+           * @description Case-insensitive partial match on the statistic name. If both shortname and name filters are provided then shortname takes precedence.
            * @example Konsumprisindeksen
            */
           name?: components['parameters']['Statistic_name_filter']
@@ -1250,7 +1250,7 @@ export interface components {
      */
     Contact_filter: string
     /**
-     * @description Case-insensitive partial match on the statistic name. Cannot be combined with the shortname filter, if both are provided then shortname filter takes precedence.
+     * @description Case-insensitive partial match on the statistic name. If both shortname and name filters are provided then shortname takes precedence.
      * @example Konsumprisindeksen
      */
     Statistic_name_filter: string

@@ -78,7 +78,7 @@ components:
     Statistic_name_filter:
       in: query
       name: name
-      description: Case-insensitive partial match on the statistic name. Cannot be combined with the shortname filter, if both are provided then shortname filter takes precedence.
+      description: Case-insensitive partial match on the statistic name. If both shortname and name filters are provided then shortname takes precedence.
       example: 'Konsumprisindeksen'
       schema:
         type: string
