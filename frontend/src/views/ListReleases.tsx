@@ -14,13 +14,7 @@ import {
 import { ArrowLeftIcon, ArrowRightIcon, CalendarIcon, QuestionmarkCircleIcon } from '@navikt/aksel-icons'
 import { DatePicker, DatePickerColorLegend, DatePickerStatusColors } from '../components/DatePicker'
 import { PaginatedReleasesTable } from '../components/ReleasesTable'
-import {
-  formatDate,
-  getBlockedDateMessage,
-  getDateOnlyAsString,
-  getFirstDayOfNthMonth,
-  getPublishTimeFilterForDate,
-} from '../lib/utils'
+import { formatDate, getDateOnlyAsString, getFirstDayOfNthMonth, getPublishTimeFilterForDate } from '../lib/utils'
 import client from '../api'
 
 import './ListReleases.css'
@@ -44,6 +38,13 @@ function useMediaQuery(mediaQuery: string): boolean {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }
 
+function getBlockedDateMessage(day: CalenderDate[string] | undefined): string {
+  if (day?.status !== 'BLOCKED') return ''
+
+  const comment = day.blocked_comment?.trim()
+  return comment ? `: ${comment}, kontakt desken@ssb.no for hjelp.` : ''
+}
+
 export default function ListReleases() {
   const [searchParams, setSearchParams] = useSearchParams()
   const shortnamesQuery = searchParams.get('shortname')
@@ -58,6 +59,7 @@ export default function ListReleases() {
   const [apiError, setApiError] = useState<string[]>([])
   const [calendarApiError, setCalendarApiError] = useState<string>('')
   const [selectedCalendarDates, setSelectedCalendarDates] = useState<CalenderDate>({})
+  const [loadedCalendarDateKey, setLoadedCalendarDateKey] = useState<string>()
 
   const selectedDate = useMemo(
     () => (publishTimeAfterQuery ? new Date(publishTimeAfterQuery) : undefined),
@@ -89,6 +91,7 @@ export default function ListReleases() {
     }),
     [start, rowCount, selectedShortnames, selectedDate, sortQuery]
   )
+  const [loadedReleaseQuery, setLoadedReleaseQuery] = useState<typeof releaseQuery>()
 
   useEffect(() => {
     let active = true
@@ -109,6 +112,7 @@ export default function ListReleases() {
 
       setReleases(data.releases ?? [])
       setTotal(data.total ?? 0)
+      setLoadedReleaseQuery(releaseQuery)
     }
     fetchReleases()
     return () => {
@@ -133,6 +137,7 @@ export default function ListReleases() {
       }
 
       setSelectedCalendarDates(data)
+      setLoadedCalendarDateKey(selectedDateKey)
     }
 
     fetchSelectedCalendarDate()
@@ -256,6 +261,7 @@ export default function ListReleases() {
   const errorsCombined = [...apiError, calendarApiError].filter(Boolean)
   const blockedDate = selectedCalendarDates[selectedDateKey]?.status === 'BLOCKED'
   const blockedDateMessage = getBlockedDateMessage(selectedCalendarDates[selectedDateKey])
+  const loaded = loadedReleaseQuery === releaseQuery && (!selectedDateKey || loadedCalendarDateKey === selectedDateKey)
 
   return (
     <>
@@ -318,26 +324,30 @@ export default function ListReleases() {
         </Field>
         <RowCountSelect selectedRowCount={rowCount} updateRowCount={updateRowCount} />
       </div>
-      {blockedDate && (
-        <Paragraph role='status'>
-          {releases.length > 0 ? <b>Datoen er sperret for nye publiseringer</b> : <b>Datoen er sperret</b>}
-          {blockedDateMessage}
-        </Paragraph>
-      )}
-      {releases.length > 0 ? (
-        <PaginatedReleasesTable
-          start={start}
-          count={rowCount}
-          total={total}
-          releases={releases}
-          setCurrentPage={setCurrentPage}
-          sortBy={sortQuery ?? undefined}
-          setSortBy={onSortChange}
-        />
-      ) : !blockedDate ? (
-        <Paragraph role='status'>Foreløpig ingen meldte publiseringer for valgt dato.</Paragraph>
-      ) : (
-        ''
+      {loaded && (
+        <>
+          {blockedDate && (
+            <Paragraph role='status'>
+              {releases.length > 0 ? <b>Datoen er sperret for nye publiseringer</b> : <b>Datoen er sperret</b>}
+              {blockedDateMessage}
+            </Paragraph>
+          )}
+          {releases.length > 0 ? (
+            <PaginatedReleasesTable
+              start={start}
+              count={rowCount}
+              total={total}
+              releases={releases}
+              setCurrentPage={setCurrentPage}
+              sortBy={sortQuery ?? undefined}
+              setSortBy={onSortChange}
+            />
+          ) : !blockedDate ? (
+            <Paragraph role='status'>Foreløpig ingen meldte publiseringer for valgt dato.</Paragraph>
+          ) : (
+            ''
+          )}
+        </>
       )}
     </>
   )

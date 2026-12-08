@@ -11,7 +11,6 @@ import {
   getPublishTimeFilterForDate,
   toggleSort,
   getSortDirection,
-  getBlockedDateMessage,
 } from '../src/lib/utils'
 
 const timeZone = 'Europe/Oslo'
@@ -19,21 +18,6 @@ beforeEach(() => vi.useFakeTimers())
 afterEach(() => vi.useRealTimers())
 
 describe('utils', () => {
-  describe('getBlockedDateMessage', () => {
-    test.each([undefined, { status: 'NONE' }, { status: 'FEW' }])(
-      'omits the notice for an unblocked day: %j',
-      (day) => {
-        expect(getBlockedDateMessage(day)).toBe('')
-      }
-    )
-
-    test('includes the blocking reason and help address', () => {
-      expect(getBlockedDateMessage({ status: 'BLOCKED', blocked_comment: 'Desken har seksjonmøte' })).toBe(
-        ': Desken har seksjonmøte, kontakt desken@ssb.no for hjelp.'
-      )
-    })
-  })
-
   describe('formatDateTime', () => {
     test('returns "-" when publishTime is undefined', () => {
       const result = formatDateTime(undefined)

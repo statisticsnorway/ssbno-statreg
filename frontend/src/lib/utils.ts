@@ -1,17 +1,4 @@
-import {
-  RevisionNames,
-  type StatisticDetails,
-  type Contact,
-  type Variant,
-  type CalenderDate,
-} from '@ssbno-statreg/shared'
-
-export function getBlockedDateMessage(day: CalenderDate[string] | undefined): string {
-  if (day?.status !== 'BLOCKED') return ''
-
-  const comment = day.blocked_comment?.trim()
-  return comment ? `: ${comment}, kontakt desken@ssb.no for hjelp.` : ''
-}
+import { RevisionNames, type StatisticDetails, type Contact, type Variant } from '@ssbno-statreg/shared'
 
 export function formatDateTime(publishTime: string | undefined, timeZone?: string): string {
   if (!publishTime) return '-'
