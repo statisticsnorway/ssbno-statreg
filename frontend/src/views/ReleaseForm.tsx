@@ -5,7 +5,7 @@ import {
   Heading,
   Tabs,
   Paragraph,
-  Select,
+  // Select,
   Button,
   Fieldset,
   Field,
@@ -55,7 +55,7 @@ type Statistic = ReleaseByIdResponse['statistic'] & {
 }
 type Variant = ReleaseByIdResponse['variant']
 
-const releaseDatePrecisions = ['Dag', 'Uke', 'Måned', 'År'] as const
+// const releaseDatePrecisions = ['Dag', 'Uke', 'Måned', 'År'] as const
 
 type ReleaseFormTypes = {
   dateType?: string
