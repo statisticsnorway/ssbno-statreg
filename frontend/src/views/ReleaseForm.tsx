@@ -438,35 +438,31 @@ export default function ReleaseForm() {
         <Heading data-size='xs' level={2}>
           {statistic?.name} ({statistic?.shortname}), {frequencyName}, {revisionName}
         </Heading>
-        <div hidden={isEditing}>
-          <ApprovalStatusTag status={approvalStatus} />
-        </div>
+        {!isEditing && <ApprovalStatusTag status={approvalStatus} />}
       </div>
 
       <form onSubmit={handleOnSubmit} className='release-form'>
         <Paragraph className='release-form-description'>Alle felter må fylles ut</Paragraph>
-        <div hidden={isEditing}>
-          <Field>
-            <Label>Datotype for publisering</Label>
-            <Field.Description>
-              Velg hvordan datoen skal vises på ssb.no. Bruk uke, måned eller år hvis du ikke har bestemt en nøyaktig
-              dag ennå.
-            </Field.Description>
-            <Select
-              id='dateType'
-              value={values.dateType}
-              onChange={(e) => {
-                setValues((values) => ({ ...values, dateType: e.target.value }))
-              }}
-            >
-              {releaseDatePrecisions.map((precision) => (
-                <Select.Option key={precision} value={precision.toLowerCase()}>
-                  {precision}
-                </Select.Option>
-              ))}
-            </Select>
-          </Field>
-        </div>
+        {/* <Field>
+          <Label>Datotype for publisering</Label>
+          <Field.Description>
+            Velg hvordan datoen skal vises på ssb.no. Bruk uke, måned eller år hvis du ikke har bestemt en nøyaktig
+            dag ennå.
+          </Field.Description>
+          <Select
+            id='dateType'
+            value={values.dateType}
+            onChange={(e) => {
+              setValues((values) => ({ ...values, dateType: e.target.value }))
+            }}
+          >
+            {releaseDatePrecisions.map((precision) => (
+              <Select.Option key={precision} value={precision.toLowerCase()}>
+                {precision}
+              </Select.Option>
+            ))}
+          </Select>
+        </Field> */}
 
         <Field>
           <Label>Publiseringsdato</Label>
