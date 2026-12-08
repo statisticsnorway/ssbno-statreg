@@ -2,7 +2,7 @@
 # depend on having a shell, as well as other OS functions available.
 # The application and migration Job share this image.
 # Pnpm version 11.22: https://github.com/pnpm/pnpm/pkgs/container/pnpm/versions?filters%5Bversion_type%5D=tagged
-FROM ghcr.io/pnpm/pnpm@sha256:eba76954b37ec1ba6187f0adb39caee1e31733194857eedd01319da0af3fa00d
+FROM ghcr.io/pnpm/pnpm@sha256:197e2c8e9860be69d4ce0f7dd1bc856673f1fa5419da3df474049daf2d74d024
 
 RUN pnpm runtime set node 24 -g
 
