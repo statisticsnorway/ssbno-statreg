@@ -42,7 +42,7 @@ function getBlockedDateMessage(day: CalenderDate[string] | undefined): string {
   if (day?.status !== 'BLOCKED') return ''
 
   const comment = day.blocked_comment?.trim()
-  return comment ? `: ${comment}, kontakt desken@ssb.no for hjelp.` : ''
+  return comment ? `: ${comment}, kontakt desken@ssb.no for hjelp.` : '.'
 }
 
 export default function ListReleases() {
@@ -140,7 +140,7 @@ export default function ListReleases() {
       setLoadedCalendarDateKey(selectedDateKey)
     }
 
-    fetchSelectedCalendarDate()
+    void fetchSelectedCalendarDate()
     return () => {
       active = false
     }
@@ -332,7 +332,7 @@ export default function ListReleases() {
               {blockedDateMessage}
             </Paragraph>
           )}
-          {releases.length > 0 ? (
+          {releases.length > 0 && (
             <PaginatedReleasesTable
               start={start}
               count={rowCount}
@@ -342,10 +342,9 @@ export default function ListReleases() {
               sortBy={sortQuery ?? undefined}
               setSortBy={onSortChange}
             />
-          ) : !blockedDate ? (
+          )}
+          {releases.length === 0 && !blockedDate && (
             <Paragraph role='status'>Foreløpig ingen meldte publiseringer for valgt dato.</Paragraph>
-          ) : (
-            ''
           )}
         </>
       )}
