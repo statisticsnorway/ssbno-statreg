@@ -261,7 +261,6 @@ export default function ListReleases() {
 
   const errorsCombined = [...apiError, calendarApiError].filter(Boolean)
   const isBlockedDate = selectedCalendarDates[selectedDateKey]?.status === 'BLOCKED'
-  const blockedDateMessage = getBlockedDateMessage(selectedCalendarDates[selectedDateKey])
   const loaded = loadedReleaseQuery === releaseQuery && (!selectedDateKey || loadedCalendarDateKey === selectedDateKey)
 
   return (
@@ -330,7 +329,8 @@ export default function ListReleases() {
           {isBlockedDate && (
             <Paragraph role='status'>
               {releases.length > 0 ? <b>Datoen er sperret for nye publiseringer: </b> : <b>Datoen er sperret: </b>}
-              {blockedDateMessage}, kontakt <Link href='mailto:desken@ssb.no'>desken@ssb.no</Link> for hjelp.
+              {getBlockedDateMessage(selectedCalendarDates[selectedDateKey])}, kontakt{' '}
+              <Link href='mailto:desken@ssb.no'>desken@ssb.no</Link> for hjelp.
             </Paragraph>
           )}
           {releases.length === 0 && !isBlockedDate && (
