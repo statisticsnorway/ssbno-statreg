@@ -5,7 +5,7 @@ import {
   Heading,
   Tabs,
   Paragraph,
-  Select,
+  // Select,
   Button,
   Fieldset,
   Field,
@@ -55,7 +55,7 @@ type Statistic = ReleaseByIdResponse['statistic'] & {
 }
 type Variant = ReleaseByIdResponse['variant']
 
-const releaseDatePrecisions = ['Dag', 'Uke', 'Måned', 'År'] as const
+// const releaseDatePrecisions = ['Dag', 'Uke', 'Måned', 'År'] as const
 
 type ReleaseFormTypes = {
   dateType?: string
@@ -438,16 +438,16 @@ export default function ReleaseForm() {
         <Heading data-size='xs' level={2}>
           {statistic?.name} ({statistic?.shortname}), {frequencyName}, {revisionName}
         </Heading>
-        <ApprovalStatusTag status={approvalStatus} />
+        {!isEditing && <ApprovalStatusTag status={approvalStatus} />}
       </div>
 
       <form onSubmit={handleOnSubmit} className='release-form'>
-        <Field>
-          <Paragraph className='release-form-description'>Alle felter må fylles ut</Paragraph>
+        <Paragraph className='release-form-description'>Alle felter må fylles ut</Paragraph>
+        {/* <Field>
           <Label>Datotype for publisering</Label>
           <Field.Description>
-            Velg hvordan datoen skal vises på ssb.no. Bruk uke, måned eller år hvis du ikke har bestemt en nøyaktig dag
-            ennå.
+            Velg hvordan datoen skal vises på ssb.no. Bruk uke, måned eller år hvis du ikke har bestemt en nøyaktig
+            dag ennå.
           </Field.Description>
           <Select
             id='dateType'
@@ -462,7 +462,7 @@ export default function ReleaseForm() {
               </Select.Option>
             ))}
           </Select>
-        </Field>
+        </Field> */}
 
         <Field>
           <Label>Publiseringsdato</Label>
