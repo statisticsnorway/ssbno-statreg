@@ -17,6 +17,8 @@ const now = Date.now()
 const rangeStart = isoDate(new Date(now - 365 * DAY_MS))
 const rangeEnd = isoDate(new Date(now))
 
+const shortnamesTemp = ['fritidsbyggomr', 'hyttegrend', 'miljovirk', 'forutland', 'renter', 'bibliotek', 'fagskoler']
+
 export const options = {
   stages: [
     { duration: '5m', target: 100 }, // Ramp-up traffic to 100 users over 5 minutes
@@ -31,10 +33,11 @@ export default function () {
   const searchParams = new URLSearchParams([
     ['publish_time_after', after.toISOString()],
     ['publish_time_before', new Date(now).toISOString()],
+    ['shortname', faker.strings.randomString(shortnamesTemp)],
   ])
 
   // Fixed name tag: random query strings would otherwise create one metric series per URL.
-  const res = http.get(`${BASE_URL}??${searchParams.toString()}`, { tags: { name: 'GET /releases' } })
+  const res = http.get(`${BASE_URL}?${searchParams.toString()}`, { tags: { name: 'GET /releases' } })
   check(res, {
     'status is 200': (r) => r.status === 200,
     'body has releases array': (r) => Array.isArray((r.json() as ReleasesResponse).releases),
