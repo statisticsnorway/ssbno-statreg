@@ -259,7 +259,7 @@ export default function ListReleases() {
   }
 
   const errorsCombined = [...apiError, calendarApiError].filter(Boolean)
-  const blockedDate = selectedCalendarDates[selectedDateKey]?.status === 'BLOCKED'
+  const isBlockedDate = selectedCalendarDates[selectedDateKey]?.status === 'BLOCKED'
   const blockedDateMessage = getBlockedDateMessage(selectedCalendarDates[selectedDateKey])
   const loaded = loadedReleaseQuery === releaseQuery && (!selectedDateKey || loadedCalendarDateKey === selectedDateKey)
 
@@ -326,11 +326,14 @@ export default function ListReleases() {
       </div>
       {loaded && (
         <>
-          {blockedDate && (
+          {isBlockedDate && (
             <Paragraph role='status'>
               {releases.length > 0 ? <b>Datoen er sperret for nye publiseringer</b> : <b>Datoen er sperret</b>}
               {blockedDateMessage}
             </Paragraph>
+          )}
+          {releases.length === 0 && !isBlockedDate && (
+            <Paragraph role='status'>Foreløpig ingen meldte publiseringer for valgt dato.</Paragraph>
           )}
           {releases.length > 0 && (
             <PaginatedReleasesTable
@@ -342,9 +345,6 @@ export default function ListReleases() {
               sortBy={sortQuery ?? undefined}
               setSortBy={onSortChange}
             />
-          )}
-          {releases.length === 0 && !blockedDate && (
-            <Paragraph role='status'>Foreløpig ingen meldte publiseringer for valgt dato.</Paragraph>
           )}
         </>
       )}

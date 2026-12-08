@@ -75,7 +75,7 @@ describe('blockedDates', () => {
 
   describe('getBlockedDatesInPeriod()', () => {
     test('includes the comment for a manually blocked date', async () => {
-      setFindManyResult([{ day: new Date('2027-02-05'), comment: 'Editorial meeting' }])
+      setFindManyResult([{ day: new Date('2027-02-05'), comment: 'Desken har seksjonsmøte' }])
 
       const result = await getBlockedDatesInPeriod(new Date('2027-02-05'), new Date('2027-02-05'), prismaMock)
 
@@ -83,7 +83,7 @@ describe('blockedDates', () => {
         expect.objectContaining({ select: { day: true, comment: true } })
       )
       expect(result).toStrictEqual({
-        '2027-02-05': { status: 'BLOCKED', blocked_comment: 'Editorial meeting' },
+        '2027-02-05': { status: 'BLOCKED', blocked_comment: 'Desken har seksjonsmøte' },
       })
     })
 
