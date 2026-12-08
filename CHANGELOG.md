@@ -1,5 +1,50 @@
 # Changelog
 
+## [0.3.0](https://github.com/statisticsnorway/ssbno-statreg/compare/v0.2.3...v0.3.0) (2026-12-08)
+
+
+### Features
+
+* Add filter on statistics name functionality for GET statistics endpoint and ListStatistic view [MIM-3309] ([#721](https://github.com/statisticsnorway/ssbno-statreg/issues/721)) ([bbeb8cc](https://github.com/statisticsnorway/ssbno-statreg/commit/bbeb8cc261cdc7918c2442a4ade53bc733e64736))
+* Add simple ping page [MIM-3291] ([#703](https://github.com/statisticsnorway/ssbno-statreg/issues/703)) ([41c4527](https://github.com/statisticsnorway/ssbno-statreg/commit/41c452752854b93a2edde0c5767aadf907b46d49))
+* Add sort statistics by name feature [MIM-3301] ([#720](https://github.com/statisticsnorway/ssbno-statreg/issues/720)) ([99b747a](https://github.com/statisticsnorway/ssbno-statreg/commit/99b747a7cb5b442d417c6186d952ef69eb16a8b5))
+* inital code ([#696](https://github.com/statisticsnorway/ssbno-statreg/issues/696)) ([17bf34f](https://github.com/statisticsnorway/ssbno-statreg/commit/17bf34f8b9cbd5af4f23b0fe31fe2a5cf2ac8f93))
+* Mim 3247 statreg dashboard statistikk legacy endpoint ([#692](https://github.com/statisticsnorway/ssbno-statreg/issues/692)) ([693b19e](https://github.com/statisticsnorway/ssbno-statreg/commit/693b19e088e5239aa2900117ad3a499a0a44f9bb))
+* Nytt endepunkt for publiseringsarkivet ([#712](https://github.com/statisticsnorway/ssbno-statreg/issues/712)) ([a6eab5c](https://github.com/statisticsnorway/ssbno-statreg/commit/a6eab5c314c887bc1b7071c64f5ddb3baec28acd))
+
+
+### Bug Fixes
+
+* Adjust entrypoint file ([#682](https://github.com/statisticsnorway/ssbno-statreg/issues/682)) ([e6bf6ca](https://github.com/statisticsnorway/ssbno-statreg/commit/e6bf6ca16e8bdd673acdc0664f70fff350727708))
+* Fix ssl setup for Prisma [MIM-3136] ([#685](https://github.com/statisticsnorway/ssbno-statreg/issues/685)) ([f23032c](https://github.com/statisticsnorway/ssbno-statreg/commit/f23032c77bfd19d5a3df7b0f7b5dffff8447473e))
+* gotta indent that yamml ([#681](https://github.com/statisticsnorway/ssbno-statreg/issues/681)) ([7a9c73c](https://github.com/statisticsnorway/ssbno-statreg/commit/7a9c73cfb44eefc9060bc6f3ccd14a2cf4da8122))
+* Hidden fields + margin decrease for release edit page ([#723](https://github.com/statisticsnorway/ssbno-statreg/issues/723)) ([6274e44](https://github.com/statisticsnorway/ssbno-statreg/commit/6274e4495b50d528bb0efc3aaeacac31c50b97f9))
+* Legacy endpoint fixes  ([#708](https://github.com/statisticsnorway/ssbno-statreg/issues/708)) ([c811ce2](https://github.com/statisticsnorway/ssbno-statreg/commit/c811ce2fe73e4157b1ea9793983a461bbec770b0))
+* Remove filter for enabled accounts ([#707](https://github.com/statisticsnorway/ssbno-statreg/issues/707)) ([ce9c573](https://github.com/statisticsnorway/ssbno-statreg/commit/ce9c5732fea6030c445203ce1704dd7228e47b8a))
+* Temp revert script changes ([#680](https://github.com/statisticsnorway/ssbno-statreg/issues/680)) ([7db0684](https://github.com/statisticsnorway/ssbno-statreg/commit/7db0684cd4efd4c8e9aebbaed75dac025fabbfde))
+* Update batch writing for import data to postgres migration script [MIM-3269] ([#711](https://github.com/statisticsnorway/ssbno-statreg/issues/711)) ([5a2fbcc](https://github.com/statisticsnorway/ssbno-statreg/commit/5a2fbcca4ecfe4cf624a12d471805af7169fbdb3))
+
+
+### Documentation
+
+* add database backup and migration to docs ([#706](https://github.com/statisticsnorway/ssbno-statreg/issues/706)) ([2b0bfa9](https://github.com/statisticsnorway/ssbno-statreg/commit/2b0bfa9c70268fefa0708bf04ae59e78e193f3c4))
+
+
+### Build System and dependencies
+
+* Add db migrate nais job workflow [MIM-3243] ([#715](https://github.com/statisticsnorway/ssbno-statreg/issues/715)) ([cd1254b](https://github.com/statisticsnorway/ssbno-statreg/commit/cd1254bef6bb84cf0ed9d5aefa2007695eca0b64))
+* add shebang to entrypoint ([#677](https://github.com/statisticsnorway/ssbno-statreg/issues/677)) ([e905081](https://github.com/statisticsnorway/ssbno-statreg/commit/e9050816dfd98b3075517f8fe6b087cdff5ca886))
+* Add temporary direct prod deployment workflow ([#684](https://github.com/statisticsnorway/ssbno-statreg/issues/684)) ([1b52dc2](https://github.com/statisticsnorway/ssbno-statreg/commit/1b52dc2dc786d8119a0d5b1f5c0045128ecbf24d))
+* Apply preparation for database migration ([#686](https://github.com/statisticsnorway/ssbno-statreg/issues/686)) ([8fbd82e](https://github.com/statisticsnorway/ssbno-statreg/commit/8fbd82ed695238c38ee10d3c9a396400903db384))
+* Create statreg-api-db in test ([#678](https://github.com/statisticsnorway/ssbno-statreg/issues/678)) ([38cfc02](https://github.com/statisticsnorway/ssbno-statreg/commit/38cfc02536e07015c3b99d6f5c7b0f05c1722f11))
+* exec permissions fix ([#675](https://github.com/statisticsnorway/ssbno-statreg/issues/675)) ([a75ccec](https://github.com/statisticsnorway/ssbno-statreg/commit/a75ccecc9c742eabd9bc7121ec15c0342b6dc0db))
+* Include nais setup in deploy nais test workflow ([#679](https://github.com/statisticsnorway/ssbno-statreg/issues/679)) ([9d1e8b9](https://github.com/statisticsnorway/ssbno-statreg/commit/9d1e8b9d3474ac50c3260699602a8278b7b4d8c9))
+* MIM 3136 create entrypoint and ssl key ([#673](https://github.com/statisticsnorway/ssbno-statreg/issues/673)) ([288af26](https://github.com/statisticsnorway/ssbno-statreg/commit/288af26150af3fa4fab7b99a1d7748ef2098f6a7))
+* Prepare database migration for Test ([#697](https://github.com/statisticsnorway/ssbno-statreg/issues/697)) ([b514623](https://github.com/statisticsnorway/ssbno-statreg/commit/b514623d1d9733a13106dad9d8117312712c4ab3))
+* Revert migrate database prep ([#688](https://github.com/statisticsnorway/ssbno-statreg/issues/688)) ([25ad09b](https://github.com/statisticsnorway/ssbno-statreg/commit/25ad09bef02788d7d8dec396864f66c39c30cc9c))
+* Revert migration prep for Test database ([#698](https://github.com/statisticsnorway/ssbno-statreg/issues/698)) ([def3e1c](https://github.com/statisticsnorway/ssbno-statreg/commit/def3e1c2580ed96a48a117b9a9d60e4c71797f14))
+* try more lenient connection string ([#683](https://github.com/statisticsnorway/ssbno-statreg/issues/683)) ([aed835d](https://github.com/statisticsnorway/ssbno-statreg/commit/aed835d29a5f4909c4590eec325545b4fd4b26cb))
+
 ## [0.2.3](https://github.com/statisticsnorway/ssbno-statreg/compare/v0.2.2...v0.2.3) (2026-10-30)
 
 
