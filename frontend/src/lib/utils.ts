@@ -10,7 +10,7 @@ export function getBlockedDateMessage(day: CalenderDate[string] | undefined): st
   if (day?.status !== 'BLOCKED') return ''
 
   const comment = day.blocked_comment?.trim()
-  return comment ? ` ${comment}, kontakt desken@ssb.no for hjelp.` : ''
+  return comment ? `: ${comment}, kontakt desken@ssb.no for hjelp.` : ''
 }
 
 export function formatDateTime(publishTime: string | undefined, timeZone?: string): string {

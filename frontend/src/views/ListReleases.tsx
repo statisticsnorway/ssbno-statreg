@@ -254,7 +254,8 @@ export default function ListReleases() {
   }
 
   const errorsCombined = [...apiError, calendarApiError].filter(Boolean)
-  const blockedDateMessage = getBlockedDateMessage(selectedCalendarDates[selectedDateKey], total > 0)
+  const blockedDate = selectedCalendarDates[selectedDateKey]?.status === 'BLOCKED'
+  const blockedDateMessage = getBlockedDateMessage(selectedCalendarDates[selectedDateKey])
 
   return (
     <>
@@ -317,9 +318,9 @@ export default function ListReleases() {
         </Field>
         <RowCountSelect selectedRowCount={rowCount} updateRowCount={updateRowCount} />
       </div>
-      {blockedDateMessage && (
+      {blockedDate && (
         <Paragraph role='status'>
-          {releases.length > 0 ? <b>Datoen er sperret for nye publiseringer:</b> : <b>Datoen er sperret:</b>}
+          {releases.length > 0 ? <b>Datoen er sperret for nye publiseringer</b> : <b>Datoen er sperret</b>}
           {blockedDateMessage}
         </Paragraph>
       )}
@@ -333,7 +334,7 @@ export default function ListReleases() {
           sortBy={sortQuery ?? undefined}
           setSortBy={onSortChange}
         />
-      ) : !blockedDateMessage ? (
+      ) : !blockedDate ? (
         <Paragraph role='status'>Foreløpig ingen meldte publiseringer for valgt dato.</Paragraph>
       ) : (
         ''

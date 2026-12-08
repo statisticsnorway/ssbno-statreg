@@ -29,7 +29,7 @@ describe('utils', () => {
 
     test('includes the blocking reason and help address', () => {
       expect(getBlockedDateMessage({ status: 'BLOCKED', blocked_comment: 'Desken har seksjonmøte' })).toBe(
-        ' Desken har seksjonmøte, kontakt desken@ssb.no for hjelp.'
+        ': Desken har seksjonmøte, kontakt desken@ssb.no for hjelp.'
       )
     })
   })
