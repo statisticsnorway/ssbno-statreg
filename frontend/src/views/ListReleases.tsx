@@ -327,14 +327,16 @@ export default function ListReleases() {
       {loaded && (
         <>
           {isBlockedDate && (
-            <Paragraph role='status'>
+            <Paragraph data-size='lg' role='status'>
               {releases.length > 0 ? <b>Datoen er sperret for nye publiseringer: </b> : <b>Datoen er sperret: </b>}
               {getBlockedDateMessage(selectedCalendarDates[selectedDateKey])}, kontakt{' '}
               <Link href='mailto:desken@ssb.no'>desken@ssb.no</Link> for hjelp.
             </Paragraph>
           )}
           {releases.length === 0 && !isBlockedDate && (
-            <Paragraph role='status'>Foreløpig ingen meldte publiseringer for valgt dato.</Paragraph>
+            <Paragraph role='status' data-size='lg'>
+              Foreløpig ingen meldte publiseringer for valgt dato.
+            </Paragraph>
           )}
           {releases.length > 0 && (
             <PaginatedReleasesTable
