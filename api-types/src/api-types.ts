@@ -189,7 +189,10 @@ export interface paths {
       path?: never
       cookie?: never
     }
-    /** List of all statistics */
+    /**
+     * List of all statistics
+     * @description Filter by shortname or name, but not both. Contact filtering can be combined with either.
+     */
     get: {
       parameters: {
         query?: {
@@ -207,6 +210,11 @@ export interface paths {
            * @example abc,xyz
            */
           contact?: components['parameters']['Contact_filter']
+          /**
+           * @description Case-insensitive partial match on the statistic name. If both shortname and name filters are provided then shortname takes precedence.
+           * @example Konsumprisindeksen
+           */
+          name?: components['parameters']['Statistic_name_filter']
           /**
            * @description Sorting fields separated by comma. Default order is Ascending (ASC), minus(-) should be used in front of field name for Descending (DESC) order.
            * @example -publish_time
@@ -1241,6 +1249,11 @@ export interface components {
      * @example abc,xyz
      */
     Contact_filter: string
+    /**
+     * @description Case-insensitive partial match on the statistic name. If both shortname and name filters are provided then shortname takes precedence.
+     * @example Konsumprisindeksen
+     */
+    Statistic_name_filter: string
   }
   requestBodies: never
   headers: never

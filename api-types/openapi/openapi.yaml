@@ -75,6 +75,13 @@ components:
       example: 'abc,xyz'
       schema:
         type: string
+    Statistic_name_filter:
+      in: query
+      name: name
+      description: Case-insensitive partial match on the statistic name. If both shortname and name filters are provided then shortname takes precedence.
+      example: 'Konsumprisindeksen'
+      schema:
+        type: string
 
   responses:
     Error:
@@ -539,6 +546,7 @@ paths:
   /statistics:
     get:
       summary: List of all statistics
+      description: Filter by shortname or name, but not both. Contact filtering can be combined with either.
       security: []
       tags: [statistics]
       parameters:
@@ -546,6 +554,7 @@ paths:
         - $ref: '#/components/parameters/Pagination_count'
         - $ref: '#/components/parameters/Shortname_filter'
         - $ref: '#/components/parameters/Contact_filter'
+        - $ref: '#/components/parameters/Statistic_name_filter'
         - $ref: '#/components/parameters/Sort'
       responses:
         '200':
