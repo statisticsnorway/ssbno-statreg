@@ -1,0 +1,28 @@
+name: Migrate database
+description: Run migrations from the deployment image and wait for success.
+inputs:
+  image:
+    description: The same image that will be deployed to the application.
+    required: true
+  environment:
+    description: Target Nais environment.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Deploy migration Job
+      uses: nais/deploy/actions/deploy@849e900e3cfa7faf7ad1532bb3a3e6499c932199 # v2
+      env:
+        TEAM: ssbno
+        CLUSTER: ${{ inputs.environment }}
+        RESOURCE: .nais/migrate.yaml
+        VAR: image=${{ inputs.image }},deployment=${{ github.run_id }}-${{ github.run_attempt }}
+        DEPLOY_SERVER: deploy.ssb.cloud.nais.io:443
+        WAIT: 'true'
+        TIMEOUT: 5m
+    - name: Wait for migrations to succeed
+      shell: bash
+      env:
+        MIGRATION_JOB: ssbno-statreg-migrate-${{ github.run_id }}-${{ github.run_attempt }}
+        NAIS_ENVIRONMENT: ${{ inputs.environment }}
+      run: bash "$GITHUB_ACTION_PATH/wait.sh"
