@@ -21,7 +21,8 @@ const shortnamesTemp = ['fritidsbyggomr', 'hyttegrend', 'miljovirk', 'forutland'
 
 export const options = {
   stages: [
-    { duration: '2h', target: 20000 }, // Ramp-up traffic to 100 users over 5 minutes
+    { duration: '1h', target: 20000 }, // Ramp-up traffic to 20 000 users over 1 hour
+    { duration: '1m', target: 0 }, // stop traffic after 1 hour
   ],
 }
 
