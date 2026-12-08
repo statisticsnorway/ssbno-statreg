@@ -10,6 +10,7 @@ import {
   Chip,
   Paragraph,
   Popover,
+  Link,
 } from '@statisticsnorway/design-react'
 import { ArrowLeftIcon, ArrowRightIcon, CalendarIcon, QuestionmarkCircleIcon } from '@navikt/aksel-icons'
 import { DatePicker, DatePickerColorLegend, DatePickerStatusColors } from '../components/DatePicker'
@@ -42,7 +43,7 @@ function getBlockedDateMessage(day: CalenderDate[string] | undefined): string {
   if (day?.status !== 'BLOCKED') return ''
 
   const comment = day.blocked_comment?.trim()
-  return comment ? `: ${comment}, kontakt desken@ssb.no for hjelp.` : '.'
+  return comment ?? 'Helger er automatisk sperret'
 }
 
 export default function ListReleases() {
@@ -328,8 +329,8 @@ export default function ListReleases() {
         <>
           {isBlockedDate && (
             <Paragraph role='status'>
-              {releases.length > 0 ? <b>Datoen er sperret for nye publiseringer</b> : <b>Datoen er sperret</b>}
-              {blockedDateMessage}
+              {releases.length > 0 ? <b>Datoen er sperret for nye publiseringer: </b> : <b>Datoen er sperret: </b>}
+              {blockedDateMessage}, kontakt <Link href='mailto:desken@ssb.no'>desken@ssb.no</Link> for hjelp.
             </Paragraph>
           )}
           {releases.length === 0 && !isBlockedDate && (
