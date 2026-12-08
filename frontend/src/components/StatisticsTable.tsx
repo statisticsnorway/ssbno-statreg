@@ -10,7 +10,7 @@ import type { StatisticStatus } from '../../../shared/dist/enums'
 
 const TABLE_HEADER_CELLS = [
   { label: 'Kortnavn', field: 'shortname', sortable: true },
-  { label: 'Statistikknavn', field: 'statistic.name' },
+  { label: 'Statistikknavn', field: 'name', sortable: true },
   { label: 'Kontakt', field: 'statistic.contact' },
   { label: 'Status', field: 'statistic.status' },
 ]

@@ -18,13 +18,16 @@ import { useAuth } from '../context/AuthContext'
 import { RowCountSelect } from '../components/RowCountSelect'
 import { ErrorAlert } from '../components/ErrorAlert'
 
+const DEFAULT_SORT = 'name'
+
 export default function ListStatistics() {
   const location = useLocation()
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const shortnameQuery = searchParams.get('shortname')
   const contactQuery = searchParams.get('contact')
-  const sortQuery = searchParams.get('sort')
+  const statisticNameQuery = searchParams.get('name')
+  const sortQuery = searchParams.get('sort') || DEFAULT_SORT
   const [count, setCount] = useState(20)
   const [start, setStart] = useState(0)
   const [total, setTotal] = useState(0)
@@ -39,6 +42,11 @@ export default function ListStatistics() {
   // Defer building the (potentially large) option lists until the user opens it.
   const deferredShortnames = useDeferredValue(shortnames, [])
   const deferredContacts = useDeferredValue(contacts, [])
+
+  const deferredStatisticsName = useMemo(
+    () => [...new Set(deferredShortnames.map(({ statistic_name }) => statistic_name).filter((name) => !!name))],
+    [deferredShortnames]
+  )
 
   const shortnameOptions = useMemo(
     () =>
@@ -69,17 +77,33 @@ export default function ListStatistics() {
     [deferredContacts]
   )
 
+  const statisticsNameOptions = useMemo(
+    () =>
+      deferredStatisticsName.map((name) => {
+        const value = `name:${name}`
+        return (
+          <Suggestion.Option className='suggestion-item' key={value} label={name} value={value}>
+            {name}
+            <div className='category-label'>Statistikknavn</div>
+          </Suggestion.Option>
+        )
+      }),
+    [deferredStatisticsName]
+  )
+
   let selectedFilter: SuggestionItem | null = null
 
   if (shortnameQuery) {
     selectedFilter = { label: shortnameQuery, value: `shortname:${shortnameQuery}` }
   } else if (contactQuery) {
     selectedFilter = { label: contactQuery, value: `contact:${contactQuery}` }
+  } else if (statisticNameQuery) {
+    selectedFilter = { label: statisticNameQuery, value: `name:${statisticNameQuery}` }
   }
 
   useEffect(() => {
-    fetchStatistics(start, count, shortnameQuery, contactQuery, sortQuery)
-  }, [start, count, shortnameQuery, contactQuery, sortQuery])
+    void fetchStatistics(start, count, shortnameQuery, contactQuery, statisticNameQuery, sortQuery)
+  }, [start, count, shortnameQuery, contactQuery, statisticNameQuery, sortQuery])
 
   useEffect(() => {
     if (!location.state?.returnFocusToCreateStatisticButton) return
@@ -93,7 +117,8 @@ export default function ListStatistics() {
     count: number,
     shortnameQuery: string | null,
     contactQuery: string | null,
-    sortQuery: string | null
+    statisticNameQuery: string | null,
+    sortQuery: string
   ) => {
     const filter = {
       ...(shortnameQuery && {
@@ -102,16 +127,13 @@ export default function ListStatistics() {
       ...(contactQuery && {
         contact: contactQuery,
       }),
-    }
-
-    const sort = {
-      ...(sortQuery && {
-        sort: sortQuery,
+      ...(statisticNameQuery && {
+        name: statisticNameQuery,
       }),
     }
 
     const { data, error } = await client.GET('/statistics', {
-      params: { query: { start, count, ...sort, ...filter } },
+      params: { query: { start, count, sort: sortQuery, ...filter } },
     })
 
     if (error) {
@@ -144,7 +166,7 @@ export default function ListStatistics() {
       setOptionsStatus('loaded')
     }
 
-    fetchFilterOptions()
+    void fetchFilterOptions()
   }, [optionsStatus])
 
   function updateRowCount(newCount: number) {
@@ -161,10 +183,11 @@ export default function ListStatistics() {
       const next = new URLSearchParams(prev)
       next.delete('shortname')
       next.delete('contact')
+      next.delete('name')
 
       if (selected) {
         const [category, value] = selected.value.split(':')
-        if (category === 'shortname' || category === 'contact') {
+        if (category === 'shortname' || category === 'contact' || category === 'name') {
           next.set(category, value)
         }
       }
@@ -176,7 +199,8 @@ export default function ListStatistics() {
   function onSortChange(newSortBy: string) {
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev)
-      if (newSortBy) {
+      // Clearing the sort falls back to the default, which is kept out of the URL
+      if (newSortBy && newSortBy !== DEFAULT_SORT) {
         next.set('sort', newSortBy)
       } else {
         next.delete('sort')
@@ -202,7 +226,7 @@ export default function ListStatistics() {
       </div>
       <div className='suggestion-container'>
         <Field>
-          <Label>Filtrer på kortnavn eller kontakt</Label>
+          <Label>Filtrer på kortnavn, statistikknavn eller kontakt</Label>
           <Suggestion onSelectedChange={(selected) => onFilterChange(selected)} selected={selectedFilter}>
             <Suggestion.Input onFocus={() => setOptionsStatus((status) => (status === 'idle' ? 'loading' : status))} />
             <Suggestion.Clear onClick={() => onFilterChange(null)} />
@@ -214,7 +238,7 @@ export default function ListStatistics() {
               ) : (
                 <>
                   <Suggestion.Empty>Ingen treff</Suggestion.Empty>
-                  {shortnameOptions} {contactOptions}
+                  {shortnameOptions} {contactOptions} {statisticsNameOptions}
                 </>
               )}
             </Suggestion.List>
@@ -227,7 +251,7 @@ export default function ListStatistics() {
           start={start}
           count={count}
           total={total}
-          sortBy={sortQuery ?? ''}
+          sortBy={sortQuery}
           onSortChange={onSortChange}
           statistics={statistics}
           setCurrentPage={updateCurrentPage}

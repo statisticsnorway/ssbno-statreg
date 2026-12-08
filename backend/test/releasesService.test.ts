@@ -5,6 +5,7 @@ import {
   getReleases,
   getFilteredReleases,
   getVariantReleases,
+  getLatestReleases,
   getReleaseById,
   updateRelease,
   createRelease,
@@ -42,6 +43,7 @@ describe('releasesService ', async () => {
         create: vi.fn(() => Promise.resolve({ ...releasesResult })),
         update: vi.fn(() => Promise.resolve({ ...releasesResult })),
         count: vi.fn(() => Promise.resolve(releasesResult ? (releasesResult as any).length : 0)),
+        groupBy: vi.fn(() => Promise.resolve([])),
       },
       statistic: { findFirst: vi.fn(() => Promise.resolve({ id: 1, status: 'A' })) },
       shortname: { findMany: vi.fn(() => Promise.resolve([{ name: 'laks' }, { name: 'KPI' }])) },
@@ -220,6 +222,147 @@ describe('releasesService ', async () => {
           },
         })
       )
+    })
+  })
+
+  describe('getLatestReleases', () => {
+    test('retrieves only the latest eligible release per variant', async () => {
+      const firstRelease = {
+        ...mockedReleasesPrismaResult[0]!,
+        desk_appoval_status: ApprovalStatus.ACCEPTED,
+      }
+
+      const secondRelease = {
+        ...mockedReleasesPrismaResult[1]!,
+        desk_appoval_status: ApprovalStatus.ACCEPTED,
+        variant: {
+          ...mockedReleasesPrismaResult[1]!.variant,
+          statistic: firstRelease.variant.statistic,
+        },
+      }
+
+      prismaMock.release.groupBy.mockResolvedValueOnce([
+        {
+          variant_id: firstRelease.variant.id,
+          _max: { publish_time: firstRelease.publish_time },
+        },
+        {
+          variant_id: secondRelease.variant.id,
+          _max: { publish_time: secondRelease.publish_time },
+        },
+      ])
+
+      setPrismaResult([secondRelease, firstRelease])
+
+      const result = await getLatestReleases(prismaMock)
+
+      const where = {
+        archived: false,
+        cancelled: false,
+        desk_appoval_status: ApprovalStatus.ACCEPTED,
+        publish_time: { lte: expect.any(Date) },
+        variant: {
+          cancelled: false,
+          statistic: { status: 'A' },
+        },
+      }
+
+      expect(prismaMock.release.groupBy).toHaveBeenCalledExactlyOnceWith({
+        by: ['variant_id'],
+        where,
+        _max: { publish_time: true },
+      })
+
+      expect(prismaMock.release.findMany).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({
+          where: {
+            ...where,
+            OR: [
+              {
+                variant_id: firstRelease.variant.id,
+                publish_time: firstRelease.publish_time,
+              },
+              {
+                variant_id: secondRelease.variant.id,
+                publish_time: secondRelease.publish_time,
+              },
+            ],
+          },
+          orderBy: { publish_time: 'desc' },
+        })
+      )
+
+      expect(result).toStrictEqual({
+        total: 2,
+        releases: [
+          {
+            ...mockedReleasesResult[1]!,
+            approval_status: ApprovalStatus.ACCEPTED,
+            statistic: mockedReleasesResult[0]!.statistic,
+          },
+          {
+            ...mockedReleasesResult[0]!,
+            approval_status: ApprovalStatus.ACCEPTED,
+          },
+        ],
+      })
+    })
+
+    test('returns only one release per variant when publication timestamps are identical', async () => {
+      const release = {
+        ...mockedReleasesPrismaResult[0]!,
+        desk_appoval_status: ApprovalStatus.ACCEPTED,
+      }
+
+      prismaMock.release.groupBy.mockResolvedValueOnce([
+        {
+          variant_id: release.variant.id,
+          _max: { publish_time: release.publish_time },
+        },
+      ])
+
+      setPrismaResult([release, { ...release, id: 999 }])
+
+      const result = await getLatestReleases(prismaMock)
+
+      expect(result).toStrictEqual({
+        total: 1,
+        releases: [
+          {
+            ...mockedReleasesResult[0]!,
+            approval_status: ApprovalStatus.ACCEPTED,
+          },
+        ],
+      })
+    })
+
+    test('returns empty list when no eligible releases exist', async () => {
+      prismaMock.release.groupBy.mockResolvedValueOnce([])
+      setPrismaResult([])
+
+      const result = await getLatestReleases(prismaMock)
+
+      expect(result).toStrictEqual({ releases: [], total: 0 })
+
+      expect(prismaMock.release.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: expect.objectContaining({
+            OR: [],
+          }),
+        })
+      )
+    })
+
+    test('uses the same publication time cutoff in both queries', async () => {
+      prismaMock.release.groupBy.mockResolvedValueOnce([])
+      setPrismaResult([])
+
+      await getLatestReleases(prismaMock)
+
+      const groupByWhere = prismaMock.release.groupBy.mock.calls[0][0].where
+      const findManyWhere = prismaMock.release.findMany.mock.calls[0][0].where
+
+      expect(findManyWhere.publish_time.lte).toStrictEqual(groupByWhere.publish_time.lte)
     })
   })
 
@@ -909,6 +1052,8 @@ const mockedReleasesPrismaResult = [
     period_to: new Date('2024-08-31T00:00:00Z'),
     period_from: new Date('2024-08-01T00:00:00Z'),
     variant: {
+      id: 1,
+      cancelled: false,
       frequency: {
         name: 'Måned',
         code: 'M',
@@ -933,6 +1078,8 @@ const mockedReleasesPrismaResult = [
     period_to: new Date('2024-12-31T00:00:00Z'),
     period_from: new Date('2024-01-01T00:00:00Z'),
     variant: {
+      id: 2,
+      cancelled: false,
       frequency: {
         name: 'År',
         code: 'Y',
@@ -957,6 +1104,8 @@ const mockedReleasesPrismaResult = [
     period_to: new Date('2026-06-30T00:00:00Z'),
     period_from: new Date('2026-01-01T00:00:00Z'),
     variant: {
+      id: 3,
+      cancelled: false,
       frequency: {
         name: 'Halvår',
         code: 'H',
@@ -1012,6 +1161,10 @@ const mockedReleasesResult = [
     period_to: '2024-08-31',
     period_from: '2024-08-01',
     measuring_period: { title: 'august 2024', title_en: 'August 2024' },
+    variant: {
+      id: 1,
+      cancelled: false,
+    },
     frequency: {
       name: 'Måned',
       code: 'M',
@@ -1031,6 +1184,10 @@ const mockedReleasesResult = [
     period_to: '2024-12-31',
     period_from: '2024-01-01',
     measuring_period: { title: '2024', title_en: '2024' },
+    variant: {
+      id: 2,
+      cancelled: false,
+    },
     frequency: {
       name: 'År',
       code: 'Y',
@@ -1050,6 +1207,10 @@ const mockedReleasesResult = [
     period_to: '2026-06-30',
     period_from: '2026-01-01',
     measuring_period: { title: '1. halvår 2026', title_en: 'first half of 2026' },
+    variant: {
+      id: 3,
+      cancelled: false,
+    },
     frequency: {
       name: 'Halvår',
       code: 'H',

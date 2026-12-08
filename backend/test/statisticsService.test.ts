@@ -131,14 +131,14 @@ describe('statisticService', () => {
       )
     })
 
-    test('uses undefined orderBy when invalid field is passed', async () => {
+    test.each([undefined, 'invalid_field'])('sorts by name ascending by default when sort is %s', async (sort) => {
       setStatisticsResult(mockStatisticsPrismaResult)
 
-      const result = await getFilteredStatistics({ sort: 'invalid_field' }, prismaMock)
+      const result = await getFilteredStatistics({ sort }, prismaMock)
 
       expect(result).toStrictEqual(mockedStatisticsResult)
 
-      expect(prismaMock.statistic.findMany).toHaveBeenCalledWith(expect.objectContaining({ orderBy: undefined }))
+      expect(prismaMock.statistic.findMany).toHaveBeenCalledWith(expect.objectContaining({ orderBy: { name: 'asc' } }))
     })
 
     test('returns empty list if no results', async () => {
@@ -154,6 +154,29 @@ describe('statisticService', () => {
   })
 
   describe('getFilteredStatistics ', () => {
+    test.each(['Konsumprisindeksen', 'Energibruk - StatRes (opphørt)'])(
+      'preserves supported characters in the partial name filter: %s',
+      async (name) => {
+        setStatisticsResult([])
+
+        await getFilteredStatistics({ filterByStatisticName: `  ${name}  ` }, prismaMock)
+
+        const where = { name: { contains: name, mode: 'insensitive' } }
+        expect(prismaMock.statistic.findMany).toHaveBeenCalledWith(expect.objectContaining({ where }))
+        expect(prismaMock.statistic.count).toHaveBeenCalledWith({ where })
+        expect(statisticsAsserts.assertFilteredShortnamesExist).not.toHaveBeenCalled()
+      }
+    )
+
+    test.each(['', '   '])('ignores an empty name filter: %j', async (name) => {
+      setStatisticsResult([])
+
+      await getFilteredStatistics({ filterByStatisticName: name }, prismaMock)
+
+      expect(prismaMock.statistic.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: {} }))
+      expect(prismaMock.statistic.count).toHaveBeenCalledWith({ where: {} })
+    })
+
     describe('runs without error with different valid input combination: ', () => {
       test.each([
         {
@@ -242,6 +265,30 @@ describe('statisticService', () => {
           testCase: 'no filter',
           input: {},
           expectedWhere: {},
+        },
+        {
+          testCase: 'partial statistic name',
+          input: {
+            filterByStatisticName: 'pris',
+          },
+          expectedWhere: {
+            name: { contains: 'pris', mode: 'insensitive' },
+          },
+        },
+        {
+          testCase: 'statistic name and contact',
+          input: {
+            filterByStatisticName: 'pris',
+            filterByContactPrincipalName: ['abc@ssb.no'],
+          },
+          expectedWhere: {
+            name: { contains: 'pris', mode: 'insensitive' },
+            responsiblePersons: {
+              some: {
+                principalName: { in: ['abc@ssb.no'] },
+              },
+            },
+          },
         },
         {
           testCase: 'one shortname',

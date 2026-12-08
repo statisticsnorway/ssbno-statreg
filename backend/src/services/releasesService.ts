@@ -58,6 +58,8 @@ export async function getReleases(
       period_from: true,
       variant: {
         select: {
+          id: true,
+          cancelled: true,
           frequency: {
             select: {
               name: true,
@@ -103,6 +105,10 @@ export async function getReleases(
           shortname: statistic.shortname.name,
           name: statistic.name,
           name_en: statistic.name_en ?? '',
+        },
+        variant: {
+          id: release.variant.id,
+          cancelled: release.variant.cancelled,
         },
         frequency: {
           name: frequency.name,
@@ -187,6 +193,121 @@ export async function getVariantReleases(
   const where = await buildVariantReleaseFilter({ shortname: safeShortname, variantId: parsedVariantId }, prisma)
 
   return getReleases({ start, count, where, sort }, prisma)
+}
+
+export async function getLatestReleases(prisma: ReleasePrisma): Promise<ReleaseListingResponse> {
+  const now = new Date()
+
+  const where: Prisma.ReleaseWhereInput = {
+    archived: false,
+    cancelled: false,
+    desk_appoval_status: ApprovalStatus.ACCEPTED,
+    publish_time: {
+      lte: now,
+    },
+    variant: {
+      cancelled: false,
+      statistic: {
+        status: 'A',
+      },
+    },
+  }
+
+  const latestByVariant = await prisma.release.groupBy({
+    by: ['variant_id'],
+    where,
+    _max: {
+      publish_time: true,
+    },
+  })
+
+  const releases = await prisma.release.findMany({
+    where: {
+      ...where,
+      OR: latestByVariant.flatMap(({ variant_id, _max }) =>
+        _max.publish_time ? [{ variant_id, publish_time: _max.publish_time }] : []
+      ),
+    },
+    select: {
+      id: true,
+      version: true,
+      publish_time: true,
+      desk_appoval_status: true,
+      period_to: true,
+      period_from: true,
+      variant: {
+        select: {
+          id: true,
+          cancelled: true,
+          frequency: {
+            select: {
+              name: true,
+              code: true,
+            },
+          },
+          revision: true,
+          statistic: {
+            select: {
+              id: true,
+              language: true,
+              name: true,
+              name_en: true,
+              shortname: {
+                select: {
+                  name: true,
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    orderBy: { publish_time: 'desc' },
+  })
+
+  const releasesByVariant = new Map<number, (typeof releases)[0]>()
+
+  for (const release of releases) {
+    const variantId = release.variant.id
+    if (!releasesByVariant.has(variantId)) {
+      releasesByVariant.set(variantId, release)
+    }
+  }
+
+  const latestReleases = Array.from(releasesByVariant.values())
+
+  return {
+    total: latestReleases.length,
+    releases: latestReleases.map((release) => {
+      const { statistic, frequency } = release.variant ?? {}
+      return {
+        id: release.id,
+        publish_time: dateToISOString(release.publish_time),
+        approval_status: release.desk_appoval_status,
+        period_to: getDateOnlyAsString(release.period_to),
+        period_from: getDateOnlyAsString(release.period_from),
+        measuring_period: {
+          title: parseHumanReadableMeasuringPeriod(frequency.code, release.period_from, release.period_to, 'nb'),
+          title_en: parseHumanReadableMeasuringPeriod(frequency.code, release.period_from, release.period_to, 'en'),
+        },
+        statistic: {
+          id: statistic.id,
+          shortname: statistic.shortname.name,
+          name: statistic.name,
+          name_en: statistic.name_en ?? '',
+        },
+        variant: {
+          id: release.variant.id,
+          cancelled: release.variant.cancelled,
+        },
+        frequency: {
+          name: frequency.name,
+          code: frequency.code,
+        },
+        revision: { code: release.variant.revision },
+      }
+    }),
+  }
 }
 
 export async function getReleaseById(id: string, prisma: ReleasePrisma): Promise<ReleaseDetails> {

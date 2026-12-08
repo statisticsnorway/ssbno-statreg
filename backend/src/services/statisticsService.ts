@@ -68,12 +68,14 @@ export async function getFilteredStatistics(
     count = 10,
     filterByShortnames,
     filterByContactPrincipalName,
+    filterByStatisticName,
     sort,
   }: {
     start?: number
     count?: number
     filterByShortnames?: string[]
     filterByContactPrincipalName?: string[]
+    filterByStatisticName?: string
     sort?: string
   },
   prisma: StatisticPrisma
@@ -83,7 +85,11 @@ export async function getFilteredStatistics(
     : undefined
 
   const where = await buildStatisticFilter(
-    { filterByShortnames: safeFilterByShortnames, filterByContactPrincipalName },
+    {
+      filterByShortnames: safeFilterByShortnames,
+      filterByContactPrincipalName,
+      filterByStatisticName: sanitize(filterByStatisticName ?? ''),
+    },
     prisma
   )
 
@@ -97,6 +103,12 @@ function parseStatisticSortQuery(sort?: string): Prisma.StatisticOrderByWithRela
   if (sort === '-shortname') {
     return { shortname: { name: 'desc' } }
   }
+  if (sort === 'name') {
+    return { name: 'asc' }
+  }
+  if (sort === '-name') {
+    return { name: 'desc' }
+  }
   return undefined
 }
 
@@ -104,9 +116,10 @@ export async function buildStatisticFilter(
   {
     filterByShortnames,
     filterByContactPrincipalName,
-  }: { filterByShortnames?: string[]; filterByContactPrincipalName?: string[] },
+    filterByStatisticName,
+  }: { filterByShortnames?: string[]; filterByContactPrincipalName?: string[]; filterByStatisticName?: string },
   prisma: StatisticPrisma
-) {
+): Promise<Prisma.StatisticWhereInput> {
   if (filterByShortnames?.length) {
     await statisticsAsserts.assertFilteredShortnamesExist(filterByShortnames, prisma)
   }
@@ -118,6 +131,9 @@ export async function buildStatisticFilter(
           name: shortname,
         },
       })),
+    }),
+    ...(filterByStatisticName && {
+      name: { contains: filterByStatisticName, mode: 'insensitive' },
     }),
     ...(filterByContactPrincipalName?.length && {
       responsiblePersons: {
@@ -147,7 +163,7 @@ export async function getStatistics(
     skip: start,
     take: count,
     where,
-    orderBy,
+    orderBy: orderBy ?? { name: 'asc' },
     select: {
       id: true,
       language: true,
