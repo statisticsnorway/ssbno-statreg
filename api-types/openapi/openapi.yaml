@@ -134,6 +134,9 @@ components:
             status:
               type: string
               description: Can be one of "blocked", "none", "few", "many", "full"
+            blocked_comment:
+              type: string
+              description: Manual blocking reason or holiday name, when available for a blocked date.
           required:
             - status
       additionalProperties: false

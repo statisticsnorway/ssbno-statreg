@@ -16,8 +16,8 @@ function datesOf(blockedReleaseDate: BlockedReleaseDate[]): string[] {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let prismaMock: any
-let findManyResult = [{ day: new Date('2027-02-05') }]
-function setFindManyResult(next: { day: Date }[]) {
+let findManyResult: { day: Date; comment?: string }[] = [{ day: new Date('2027-02-05') }]
+function setFindManyResult(next: { day: Date; comment?: string }[]) {
   findManyResult = next
 }
 
@@ -74,6 +74,31 @@ describe('blockedDates', () => {
   })
 
   describe('getBlockedDatesInPeriod()', () => {
+    test('includes the comment for a manually blocked date', async () => {
+      setFindManyResult([{ day: new Date('2027-02-05'), comment: 'Desken har seksjonsmøte' }])
+
+      const result = await getBlockedDatesInPeriod(new Date('2027-02-05'), new Date('2027-02-05'), prismaMock)
+
+      expect(prismaMock.calender_date.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({ select: { day: true, comment: true } })
+      )
+      expect(result).toStrictEqual({
+        '2027-02-05': { status: 'BLOCKED', blocked_comment: 'Desken har seksjonsmøte' },
+      })
+    })
+
+    test('includes holiday names but no comment for ordinary weekends', async () => {
+      setFindManyResult([])
+
+      const result = await getBlockedDatesInPeriod(new Date('2026-12-25'), new Date('2026-12-27'), prismaMock)
+
+      expect(result).toStrictEqual({
+        '2026-12-25': { status: 'BLOCKED', blocked_comment: 'Første juledag' },
+        '2026-12-26': { status: 'BLOCKED', blocked_comment: 'Andre juledag' },
+        '2026-12-27': { status: 'BLOCKED' },
+      })
+    })
+
     test('marks manually blocked weekday as BLOCKED', async () => {
       const from = new Date('2027-02-05')
       const to = new Date('2027-02-05')

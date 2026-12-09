@@ -10,15 +10,16 @@ import {
   Chip,
   Paragraph,
   Popover,
+  Link,
 } from '@statisticsnorway/design-react'
 import { ArrowLeftIcon, ArrowRightIcon, CalendarIcon, QuestionmarkCircleIcon } from '@navikt/aksel-icons'
 import { DatePicker, DatePickerColorLegend, DatePickerStatusColors } from '../components/DatePicker'
 import { PaginatedReleasesTable } from '../components/ReleasesTable'
-import { formatDate, getFirstDayOfNthMonth, getPublishTimeFilterForDate } from '../lib/utils'
+import { formatDate, getDateOnlyAsString, getFirstDayOfNthMonth, getPublishTimeFilterForDate } from '../lib/utils'
 import client from '../api'
 
 import './ListReleases.css'
-import type { ReleaseListing, ShortnameListing } from '@ssbno-statreg/shared'
+import type { CalenderDate, ReleaseListing, ShortnameListing } from '@ssbno-statreg/shared'
 import { RowCountSelect } from '../components/RowCountSelect'
 import { useAuth } from '../context/AuthContext'
 import { ErrorAlert } from '../components/ErrorAlert'
@@ -38,6 +39,13 @@ function useMediaQuery(mediaQuery: string): boolean {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }
 
+function getBlockedDateMessage(day: CalenderDate[string] | undefined): string {
+  if (day?.status !== 'BLOCKED') return ''
+
+  const comment = day.blocked_comment?.trim()
+  return comment ?? 'Helger er automatisk sperret'
+}
+
 export default function ListReleases() {
   const [searchParams, setSearchParams] = useSearchParams()
   const shortnamesQuery = searchParams.get('shortname')
@@ -51,11 +59,14 @@ export default function ListReleases() {
   const [shortnames, setShortnames] = useState<ShortnameListing[]>([])
   const [apiError, setApiError] = useState<string[]>([])
   const [calendarApiError, setCalendarApiError] = useState<string>('')
+  const [selectedCalendarDates, setSelectedCalendarDates] = useState<CalenderDate>({})
+  const [loadedCalendarDateKey, setLoadedCalendarDateKey] = useState<string>()
 
   const selectedDate = useMemo(
     () => (publishTimeAfterQuery ? new Date(publishTimeAfterQuery) : undefined),
     [publishTimeAfterQuery]
   )
+  const selectedDateKey = getDateOnlyAsString(selectedDate)
 
   const selectedShortnames = useMemo<SuggestionItem[]>(() => {
     if (!shortnamesQuery) return []
@@ -81,14 +92,19 @@ export default function ListReleases() {
     }),
     [start, rowCount, selectedShortnames, selectedDate, sortQuery]
   )
+  const [loadedReleaseQuery, setLoadedReleaseQuery] = useState<typeof releaseQuery>()
 
   useEffect(() => {
+    let active = true
+
     async function fetchReleases() {
       const { data, error } = await client.GET('/releases', {
         params: {
           query: releaseQuery,
         },
       })
+
+      if (!active) return
 
       if (error) {
         setApiError((prev) => [...prev, error.message])
@@ -97,9 +113,39 @@ export default function ListReleases() {
 
       setReleases(data.releases ?? [])
       setTotal(data.total ?? 0)
+      setLoadedReleaseQuery(releaseQuery)
     }
     fetchReleases()
+    return () => {
+      active = false
+    }
   }, [releaseQuery])
+
+  useEffect(() => {
+    if (!selectedDateKey) return
+    let active = true
+
+    async function fetchSelectedCalendarDate() {
+      const { data, error } = await client.GET('/calendar', {
+        params: { query: { fromDate: selectedDateKey, toDate: selectedDateKey } },
+      })
+
+      if (!active) return
+
+      if (error) {
+        setApiError((prev) => [...prev, `Calendar error: ${error.message}`])
+        return
+      }
+
+      setSelectedCalendarDates(data)
+      setLoadedCalendarDateKey(selectedDateKey)
+    }
+
+    void fetchSelectedCalendarDate()
+    return () => {
+      active = false
+    }
+  }, [selectedDateKey])
 
   useEffect(() => {
     async function fetchShortnames() {
@@ -214,6 +260,8 @@ export default function ListReleases() {
   }
 
   const errorsCombined = [...apiError, calendarApiError].filter(Boolean)
+  const isBlockedDate = selectedCalendarDates[selectedDateKey]?.status === 'BLOCKED'
+  const loaded = loadedReleaseQuery === releaseQuery && (!selectedDateKey || loadedCalendarDateKey === selectedDateKey)
 
   return (
     <>
@@ -276,15 +324,33 @@ export default function ListReleases() {
         </Field>
         <RowCountSelect selectedRowCount={rowCount} updateRowCount={updateRowCount} />
       </div>
-      <PaginatedReleasesTable
-        start={start}
-        count={rowCount}
-        total={total}
-        releases={releases}
-        setCurrentPage={setCurrentPage}
-        sortBy={sortQuery ?? undefined}
-        setSortBy={onSortChange}
-      />
+      {loaded && (
+        <>
+          {isBlockedDate && (
+            <Paragraph data-size='lg' role='status'>
+              {releases.length > 0 ? <b>Datoen er sperret for nye publiseringer: </b> : <b>Datoen er sperret: </b>}
+              {getBlockedDateMessage(selectedCalendarDates[selectedDateKey])}, kontakt{' '}
+              <Link href='mailto:desken@ssb.no'>desken@ssb.no</Link> for hjelp.
+            </Paragraph>
+          )}
+          {releases.length === 0 && !isBlockedDate && (
+            <Paragraph role='status' data-size='lg'>
+              Foreløpig ingen meldte publiseringer for valgt dato.
+            </Paragraph>
+          )}
+          {releases.length > 0 && (
+            <PaginatedReleasesTable
+              start={start}
+              count={rowCount}
+              total={total}
+              releases={releases}
+              setCurrentPage={setCurrentPage}
+              sortBy={sortQuery ?? undefined}
+              setSortBy={onSortChange}
+            />
+          )}
+        </>
+      )}
     </>
   )
 }
