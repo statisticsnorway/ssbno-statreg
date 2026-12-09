@@ -42,10 +42,15 @@ export function StatisticStatusBadge(props: { status?: string | null }) {
   return (
     <span
       aria-label='Status'
-      style={{ color: `var(--ds-color-${config.color}-base-default)`, alignItems: 'center', display: 'inline-flex' }}
+      style={{
+        color: `var(--ds-color-${config.color}-base-default)`,
+        alignItems: 'center',
+        display: 'inline-flex',
+        gap: 'var(--ds-size-1)',
+      }}
     >
       <Badge aria-hidden data-color={config.color} />
-      &nbsp;{config.text}
+      {config.text}
     </span>
   )
 }
