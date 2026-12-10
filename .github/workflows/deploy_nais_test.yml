@@ -47,7 +47,7 @@ jobs:
           image: ${{ steps.docker-build-push.outputs.image }}
           environment: test
       - name: Deploy to Nais
-        uses: nais/deploy/actions/deploy@849e900e3cfa7faf7ad1532bb3a3e6499c932199 # v2
+        uses: nais/deploy/actions/deploy@92b98b553310e3c9b581006f6c5fa969efd3d3e0 # v2
         env:
           TEAM: ssbno
           CLUSTER: test
