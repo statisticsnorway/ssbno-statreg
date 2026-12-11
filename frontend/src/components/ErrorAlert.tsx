@@ -1,8 +1,16 @@
 import { Alert, Heading, Link, Paragraph } from '@statisticsnorway/design-react'
+import { useEffect, useRef } from 'react'
 
 export function ErrorAlert(props: Readonly<{ message: string[] }>) {
+  const alertRef = useRef<HTMLDivElement>(null)
+  const message = props.message.join('. ')
+
+  useEffect(() => {
+    alertRef.current?.focus()
+  }, [message])
+
   return (
-    <Alert data-color='danger' role='alert'>
+    <Alert ref={alertRef} tabIndex={-1} className='ds-focus' data-color='danger' role='alert'>
       <Heading
         level={2}
         data-size='xs'
@@ -21,7 +29,7 @@ export function ErrorAlert(props: Readonly<{ message: string[] }>) {
           <br />
           Teknisk feilmelding:
           <br />
-          {props.message.join('. ')}
+          {message}
         </Paragraph>
       )}
     </Alert>
