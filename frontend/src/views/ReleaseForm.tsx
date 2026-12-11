@@ -527,22 +527,20 @@ export default function ReleaseForm() {
           </div>
         </Fieldset>
 
-        {isEditing && (
-          <Field>
-            <Label>Kommentar</Label>
-            <Field.Description>Beskriv kort årsaken til endringen</Field.Description>
-            <Textarea
-              id='comment'
-              rows={6}
-              value={values.comment}
-              onChange={(e) => {
-                setValues((values) => ({ ...values, comment: e.target.value }))
-                setErrors((errors) => ({ ...errors, comment: '' }))
-              }}
-            />
-            {errors.comment && <ValidationMessage>{errors.comment}</ValidationMessage>}
-          </Field>
-        )}
+        <Field>
+          <Label>Kommentar</Label>
+          <Field.Description>Beskriv kort årsaken til endringen</Field.Description>
+          <Textarea
+            id='comment'
+            rows={6}
+            value={values.comment}
+            onChange={(e) => {
+              setValues((values) => ({ ...values, comment: e.target.value }))
+              setErrors((errors) => ({ ...errors, comment: '' }))
+            }}
+          />
+          {errors.comment && <ValidationMessage>{errors.comment}</ValidationMessage>}
+        </Field>
 
         <div className='release-form-button-wrapper'>
           <Button type='submit'>{submitButtonText}</Button>

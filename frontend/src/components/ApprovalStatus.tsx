@@ -50,8 +50,17 @@ export function ApprovalStatusBadge(props: { status?: string | null }) {
   const config = statusConfig[parsedStatus]
   const statusText = config.text.split(' ')[0]
   return (
-    <span aria-label={`Status`}>
-      <Badge aria-hidden data-color={config.color} /> {statusText}
+    <span
+      aria-label='Status'
+      style={{
+        color: `var(--ds-color-${config.color}-base-default)`,
+        alignItems: 'center',
+        display: 'inline-flex',
+        gap: 'var(--ds-size-1)',
+      }}
+    >
+      <Badge aria-hidden data-color={config.color} />
+      {statusText}
     </span>
   )
 }

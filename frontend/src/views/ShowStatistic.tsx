@@ -38,7 +38,12 @@ type ReleaseRowProps = {
   release: ReleaseListing
 }
 
-const TABLE_HEADER_CELLS = [{ label: 'Dato' }, { label: 'Variant' }, { label: 'Status' }]
+const TABLE_HEADER_CELLS = [
+  { label: 'Dato' },
+  { label: 'Variant' },
+  { label: 'Måleperiodetittel' },
+  { label: 'Status' },
+]
 
 function formatMainLanguage(language?: string): string {
   if (!language) return '-'
@@ -102,8 +107,9 @@ function SimpleReleaseRow({ release }: ReleaseRowProps) {
     >
       <Table.Cell>{formatDateTime(release.publish_time)}</Table.Cell>
       <Table.Cell>
-        {release.frequency?.name ?? ''}, {formatRevisionName(release.revision?.code).toLocaleLowerCase()}
+        {release.frequency?.name || ''}, {formatRevisionName(release.revision?.code).toLocaleLowerCase()}
       </Table.Cell>
+      <Table.Cell>{release.measuring_period?.title || ''}</Table.Cell>
       <Table.Cell className='status-column'>
         <ApprovalStatusBadge status={release.approval_status} />
       </Table.Cell>

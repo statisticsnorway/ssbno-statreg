@@ -17,7 +17,9 @@ const Header = () => {
   return (
     <div id='header'>
       <div className='header-content' data-color='brand1' data-size='sm'>
-        <img src={ssbLogo} className='logo' alt='SSB logo' />
+        <a href='/' aria-label='Statistikkregisteret forside'>
+          <img src={ssbLogo} className='logo' alt='SSB logo' />
+        </a>
         <div className='header-links'>
           <SelectedPage>
             <Link href='/'>Publiseringsoversikt</Link>

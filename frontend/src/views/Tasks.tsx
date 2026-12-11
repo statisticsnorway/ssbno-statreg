@@ -59,6 +59,7 @@ const TABLE_HEADER_CELLS = [
   { label: 'Kortnavn', field: 'statistic.shortname' },
   { label: 'Statistikknavn', field: 'statistic.name' },
   { label: 'Variant', field: 'frequency.name' },
+  { label: 'Målperiodetittel', field: 'measuring_period.title' },
   { label: 'Målperiode fra', field: 'period_from' },
   { label: 'Måleperiode til', field: 'period_to' },
   { label: 'Publiseringsdato', sortable: true, field: 'publish_time' },
@@ -80,6 +81,7 @@ function PendingReleaseRow({ pendingRelease, getCheckboxProps }: Readonly<Pendin
       </Table.Cell>
       <Table.Cell title={pendingRelease.statistic?.name}>{pendingRelease.statistic?.name}</Table.Cell>
       <Table.Cell>{pendingRelease.frequency?.name ?? ''}</Table.Cell>
+      <Table.Cell>{pendingRelease.measuring_period?.title ?? ''}</Table.Cell>
       <Table.Cell>{formatDate(pendingRelease.period_from)}</Table.Cell>
       <Table.Cell>{formatDate(pendingRelease.period_to)}</Table.Cell>
       <Table.Cell>{formatDateTime(pendingRelease.publish_time)}</Table.Cell>

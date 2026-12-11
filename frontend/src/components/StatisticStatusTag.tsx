@@ -40,8 +40,17 @@ export function StatisticStatusTag({ status }: { status: keyof typeof StatusAttr
 export function StatisticStatusBadge(props: { status?: string | null }) {
   const config = StatusAttributes[props.status as keyof typeof StatusAttributes]
   return (
-    <span aria-label={`Status`}>
-      <Badge aria-hidden data-color={config.color} /> {config.text}
+    <span
+      aria-label='Status'
+      style={{
+        color: `var(--ds-color-${config.color}-base-default)`,
+        alignItems: 'center',
+        display: 'inline-flex',
+        gap: 'var(--ds-size-1)',
+      }}
+    >
+      <Badge aria-hidden data-color={config.color} />
+      {config.text}
     </span>
   )
 }
