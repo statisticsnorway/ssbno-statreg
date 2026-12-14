@@ -117,7 +117,7 @@ export default function EditStatistic() {
   const relationOptions = useMemo(
     () =>
       deferredRelationStatistics.map((item) => (
-        <Suggestion.Option key={item.shortname} label={item.shortname} value={item.shortname}>
+        <Suggestion.Option key={item.shortname} label={item.shortname + ' - ' + item.name} value={item.shortname}>
           {item.shortname}
           {item.name && <div>{item.name}</div>}
         </Suggestion.Option>
@@ -539,7 +539,7 @@ export default function EditStatistic() {
             <Label>
               <div>Videreføres av {status === 'SA' && <Tag data-color='warning'>Må fylles ut</Tag>}</div>
             </Label>
-            <Field.Description>Søk på kortnavn.</Field.Description>
+            <Field.Description>Søk på kortnavn eller statistikknavn.</Field.Description>
             <Suggestion selected={selectedRelation} onSelectedChange={handleRelationChange}>
               <Suggestion.Input
                 id='relation_id'
