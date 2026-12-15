@@ -225,7 +225,14 @@ export function formatYear(
     return `${period_to.getUTCFullYear()}`
   }
 
-  return `${period_from.getUTCFullYear()}/${period_to.getUTCFullYear()}`
+  // Slash only for periods shorter than a year crossing new year (e.g. school year/hunting year)
+  const oneYearAfterFrom = Date.UTC(
+    period_from.getUTCFullYear() + 1,
+    period_from.getUTCMonth(),
+    period_from.getUTCDate()
+  )
+  const separator = period_to.getTime() < oneYearAfterFrom ? '/' : '-'
+  return `${period_from.getUTCFullYear()}${separator}${period_to.getUTCFullYear()}`
 }
 
 export const getIsoWeekInfo = (date: Date): { week: number; year: number } => {
