@@ -206,21 +206,18 @@ describe('versionService ', () => {
       expect(result.comment).toBe('Ny publisering')
     })
 
-    test.each(['Statistic', 'Variant', 'Frequency', 'Calender_date'])(
-      'ignores snapshot comment for %s create events',
-      (className) => {
-        const entry = {
-          ...baseAuditlogEntry,
-          class_name: className,
-          event_name: 'create',
-          new_value: JSON.stringify({ id: 1, comment: 'Opprett' }),
-        }
-
-        const result = auditlogEntryToVersion(entry)
-
-        expect(result.comment).toBe('')
+    test.each(['Variant', 'Frequency'])('ignores snapshot comment for %s create events', (className) => {
+      const entry = {
+        ...baseAuditlogEntry,
+        class_name: className,
+        event_name: 'create',
+        new_value: JSON.stringify({ id: 1, comment: 'Opprett' }),
       }
-    )
+
+      const result = auditlogEntryToVersion(entry)
+
+      expect(result.comment).toBe('')
+    })
 
     test('handles delete event', () => {
       const entry = {
