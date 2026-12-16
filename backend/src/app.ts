@@ -37,9 +37,9 @@ export async function createApp() {
   app.get([DOCS_PATH, `${DOCS_PATH}/`], (_req, res) => res.send(docsHtml))
   app.use(DOCS_PATH, swaggerUi.serveFiles(swaggerDocument))
 
-  app.get(`${DOCS_PATH}/openApiSpec.json`, (req, res) => res.json(swaggerDocument))
+  app.get(`${DOCS_PATH}/openApiSpec.json`, (_req, res) => res.json(swaggerDocument))
 
-  app.get(`${DOCS_PATH}/openApiSpec.yaml`, (req, res) => { 
+  app.get(`${DOCS_PATH}/openApiSpec.yaml`, (_req, res) => { 
     res.setHeader('Content-Type', 'text/yaml')
     res.send(swaggerYaml)
   }
