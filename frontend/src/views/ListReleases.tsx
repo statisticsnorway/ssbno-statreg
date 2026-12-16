@@ -300,7 +300,7 @@ export default function ListReleases() {
       </div>
       <div className='list-releases-filter-container'>
         <Field>
-          <Label>Filtrer publiseringer</Label>
+          <Label>Filtrer publiseringer på kortnavn</Label>
           {selectedDate && (
             <Chip.Removable
               aria-label={`Slett valgt dag: ${formatDate(selectedDate.toISOString())}`}
