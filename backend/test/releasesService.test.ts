@@ -899,7 +899,7 @@ describe('releasesService ', async () => {
       expect(prismaMock.release.create).toHaveBeenCalledTimes(0)
     })
 
-    test('uses the supplied comment when creating a release', async () => {
+    test('creates release with the providedcomment', async () => {
       setPrismaResult(mockedSingleReleasePrismaResult)
 
       await createRelease(prismaMock, 'kpi', '1', { ...mockCreateReleaseInput, comment: 'Test comment' }, now)
