@@ -213,7 +213,7 @@ describe('versionService ', () => {
           ...baseAuditlogEntry,
           class_name: className,
           event_name: 'create',
-          new_value: JSON.stringify({ id: 1, comment: 'Opprettet' }),
+          new_value: JSON.stringify({ id: 1, comment: 'Opprett' }),
         }
 
         const result = auditlogEntryToVersion(entry)
