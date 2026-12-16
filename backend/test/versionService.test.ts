@@ -193,9 +193,10 @@ describe('versionService ', () => {
       })
     })
 
-    test('uses comment from created object on create event', () => {
+    test('uses comment from created release on create event', () => {
       const entry = {
         ...baseAuditlogEntry,
+        class_name: 'Release',
         event_name: 'create',
         new_value: JSON.stringify({ id: 1, comment: 'Ny publisering' }),
       }
@@ -204,6 +205,22 @@ describe('versionService ', () => {
 
       expect(result.comment).toBe('Ny publisering')
     })
+
+    test.each(['Statistic', 'Variant', 'Frequency', 'Calender_date'])(
+      'ignores snapshot comment for %s create events',
+      (className) => {
+        const entry = {
+          ...baseAuditlogEntry,
+          class_name: className,
+          event_name: 'create',
+          new_value: JSON.stringify({ id: 1, comment: 'Internal creation comment' }),
+        }
+
+        const result = auditlogEntryToVersion(entry)
+
+        expect(result.comment).toBe('')
+      }
+    )
 
     test('handles delete event', () => {
       const entry = {

@@ -51,7 +51,10 @@ export function auditlogEntryToVersion(entry: Prisma.AuditLogGetPayload<null>): 
   }
 
   if (entry.event_name === 'create') {
-    return { ...version, comment: getCommentFromSnapshot(entry.new_value) }
+    return {
+      ...version,
+      comment: entry.class_name === 'Release' ? getCommentFromSnapshot(entry.new_value) : '',
+    }
   }
 
   if (entry.event_name === 'delete') {
