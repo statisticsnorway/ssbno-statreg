@@ -238,8 +238,8 @@ export default function ShowStatistic() {
       <Divider />
 
       <div style={{ width: '100%' }}>
-        <Heading data-size='xs'>Varianter</Heading>
-        <Paragraph>Velg variant for å melde publiseringsdato</Paragraph>
+        <Heading data-size='xs'>Meld dato</Heading>
+        <Paragraph>Klikk på en variant for å melde en ny publiseringsdato</Paragraph>
         <div className='show-statistic-variants-container'>
           {activeVariants.map((variant) => (
             <VariantCard key={variant.id} shortname={shortname} variant={variant} />
