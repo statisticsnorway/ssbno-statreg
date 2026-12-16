@@ -615,7 +615,7 @@ export default function CreateStatistic() {
             </Field>
             <Divider />
             <Field>
-              <Label>Kommentar (Valgfritt)</Label>
+              <Label>Kommentar</Label>
               <Field.Description>Annen relevant informasjon.</Field.Description>
               <Textarea
                 rows={3}
