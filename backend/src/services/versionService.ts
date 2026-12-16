@@ -54,7 +54,7 @@ export function auditlogEntryToVersion(entry: Prisma.AuditLogGetPayload<null>): 
     return {
       ...version,
       comment:
-        entry.class_name !== 'Variant' && entry.class_name !== 'Frequency' // These will default to "Opprett"
+        entry.class_name === 'Release' || entry.class_name === 'Statistic'
           ? getCommentFromSnapshot(entry.new_value)
           : '',
     }
