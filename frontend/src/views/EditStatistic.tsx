@@ -718,7 +718,7 @@ export default function EditStatistic() {
         <Divider />
         <Field>
           <Label>{getFieldLabel('Kommentar', 'comment')}</Label>
-          <Field.Description>Annen relevant informasjon.</Field.Description>
+          <Field.Description>Beskriv kort årsaken til endringen.</Field.Description>
           <Textarea rows={3} value={values.comment} onChange={(e) => handleValueChange('comment', e.target.value)} />
           {errors.comment && <ValidationMessage>{errors.comment}</ValidationMessage>}
         </Field>
