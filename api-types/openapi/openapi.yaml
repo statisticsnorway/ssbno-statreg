@@ -3,7 +3,10 @@ openapi: 3.1.0
 info:
   title: Statreg API
   version: 0.1.0
-  description: API for managing publications, statistics and metadata for Statistics Norway. This API is under development, and there will be breaking changes.
+  description: |
+    API for managing publications, statistics and metadata for Statistics Norway. This API is under development, and there will be breaking changes.
+
+    The openApi specification for this api can be downloaded as [YAML](/docs/openApiSpec.yaml) or [JSON](/docs/openApiSpec.json)  
 servers:
   - url: https://statistikkregisteret.intern.test.ssb.no/api
   - url: http://localhost:8080/api
