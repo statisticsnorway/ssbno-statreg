@@ -17,7 +17,6 @@ import {
   ValidationMessage,
   Tag,
   Textarea,
-  Link,
   Card,
   Spinner,
   EXPERIMENTAL_Suggestion as Suggestion,
@@ -499,11 +498,8 @@ export default function EditStatistic() {
               <Popover placement='right' data-color='info'>
                 <ul>
                   <li>
-                    Statistikker som har blitt opprettet med status «Aktiv», kan ikke bli gjort om til «Kommende» igjen.
-                  </li>
-                  <li>
-                    For å slette en statistikk som har blitt feilopprettet må du ta kontakt med{' '}
-                    <Link href='mailto:desken@ssb.no'>desken@ssb.no</Link>
+                    Statistikker som har blitt opprettet med status «Aktiv», skal ikke bli gjort om til «Kommende»
+                    igjen.
                   </li>
                   <li>
                     Velg status «Ikke-aktiv» når statistikken er satt på pause på ubestemt tid, og du vil beholde
