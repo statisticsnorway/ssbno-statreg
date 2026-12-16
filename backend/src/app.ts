@@ -30,12 +30,20 @@ export async function createApp() {
   app.use(helmet())
   app.use(promBundleMetrics)
   app.use(express.json())
-  const swaggerDocument = YAML.parse(fs.readFileSync('../api-types/openapi/openapi.yaml', 'utf8'))
+  const swaggerYaml = fs.readFileSync('../api-types/openapi/openapi.yaml', 'utf8')
+  const swaggerDocument = YAML.parse(swaggerYaml)
   const docsHtml = normalizeSwaggerAssetPaths(swaggerUi.generateHTML(swaggerDocument), DOCS_PATH)
 
   app.get([DOCS_PATH, `${DOCS_PATH}/`], (_req, res) => res.send(docsHtml))
   app.use(DOCS_PATH, swaggerUi.serveFiles(swaggerDocument))
 
+  app.get(`${DOCS_PATH}/openApiSpec.json`, (_req, res) => res.json(swaggerDocument))
+
+  app.get(`${DOCS_PATH}/openApiSpec.yaml`, (_req, res) => { 
+    res.setHeader('Content-Type', 'text/yaml')
+    res.send(swaggerYaml)
+  }
+  )
   app.use(createAuthRouter(auth))
 
   // Ensure entire application is served on "/"
