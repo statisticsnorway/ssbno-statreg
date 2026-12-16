@@ -77,20 +77,33 @@ function parseDateFromString(dateString: string | undefined): Date | undefined {
 }
 
 function getReleaseModalTitle(isEditing: boolean, isAdmin: boolean) {
-  if (!isEditing) return 'Publiseringsdato er registrert'
+  if (!isEditing) return isAdmin ? 'Ny publisering er registrert' : 'Publiseringsdato er registrert'
 
   return isAdmin ? 'Endringene er lagret og godkjent' : 'Endringer må godkjennes'
 }
 
 function getReleaseModalDescription(isEditing: boolean, updatedRelease: ReleaseDetails, isAdmin: boolean) {
-  if (!isEditing) return getCreatedReleaseModalDescription(updatedRelease)
+  if (!isEditing) return getCreatedReleaseModalDescription(updatedRelease, isAdmin)
 
-  return isAdmin ? 'Endringene er lagret og godkjent.' : 'Endringer på meldt dato må godkjennes på nytt.'
+  const publishDate = formatDate(updatedRelease?.publish_time)
+  const variant = formatVariant(updatedRelease?.variant).toLowerCase()
+
+  if (isAdmin) {
+    return `Endringene for ${variant} med publiseringsdato ${publishDate} er godkjent og vises nå i publiseringskalenderen.`
+  }
+
+  return `Endringene for ${variant} med publiseringsdato ${publishDate} må godkjennes av Desken på nytt. Statusen oppdateres når Desken har behandlet dem.`
 }
 
-function getCreatedReleaseModalDescription(createdRelease: ReleaseDetails) {
-  const createdReleaseVariant = formatVariant(createdRelease?.variant).toLowerCase()
-  return `Datoen ${formatDate(createdRelease?.publish_time)} er nå sendt inn for ${createdReleaseVariant}.`
+function getCreatedReleaseModalDescription(createdRelease: ReleaseDetails, isAdmin: boolean) {
+  const publishDate = formatDate(createdRelease?.publish_time)
+  const variant = formatVariant(createdRelease?.variant).toLowerCase()
+
+  if (isAdmin) {
+    return `Publiseringsdatoen ${publishDate} for ${variant} er godkjent og vises nå i publiseringskalenderen.`
+  }
+
+  return `Publiseringsdatoen ${publishDate} for ${variant} er sendt inn til godkjenning av Desken. Status for publiseringsdatoen vil oppdatere seg når Desken er ferdige.`
 }
 
 function DateReleasesTable({
