@@ -443,8 +443,8 @@ export default function CreateStatistic() {
                         igjen.
                       </li>
                       <li>
-                        For å slette en statistikk som har blitt feilopprettet må du ta kontakt med{' '}
-                        <Link href='mailto:desken@ssb.no'>desken@ssb.no</Link>
+                        For å slette en feilopprettet statistikk må du ta kontakt med{' '}
+                        <Link href='mailto:desken@ssb.no'>desken@ssb.no</Link>.
                       </li>
                     </ul>
                   </Popover>
