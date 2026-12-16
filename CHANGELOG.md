@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.4.0](https://github.com/statisticsnorway/ssbno-statreg/compare/v0.3.0...v0.4.0) (2026-12-16)
+
+
+### Features
+
+* Add focus on ErrorAlert component ([#726](https://github.com/statisticsnorway/ssbno-statreg/issues/726)) ([c24de64](https://github.com/statisticsnorway/ssbno-statreg/commit/c24de64af19d77a9a592cc85113388939dabed69))
+* Display blocked comment for ListReleases view [MIM-3302] ([#722](https://github.com/statisticsnorway/ssbno-statreg/issues/722)) ([6792e66](https://github.com/statisticsnorway/ssbno-statreg/commit/6792e66f05170b5167fc138057271522b9b987db))
+* Enables user to search for statistics by full name when merging with other stat ([#730](https://github.com/statisticsnorway/ssbno-statreg/issues/730)) ([37dd9e8](https://github.com/statisticsnorway/ssbno-statreg/commit/37dd9e8a94c51f037b8f9283b0cb970d9ead6687))
+* Visual tweaks [MIM-3305] ([#725](https://github.com/statisticsnorway/ssbno-statreg/issues/725)) ([7da9462](https://github.com/statisticsnorway/ssbno-statreg/commit/7da9462ecfe8beda2ce5ab2a4a9c3645ee9a9ac3))
+
+
+### Bug Fixes
+
+* Bugfix for measuring period title where school year/hunting year was default ([#731](https://github.com/statisticsnorway/ssbno-statreg/issues/731)) ([12ccbe2](https://github.com/statisticsnorway/ssbno-statreg/commit/12ccbe259ec1745cce85e0c33cc048222d70d450))
+
+
+### Tests
+
+* Add performance tests to project ([#714](https://github.com/statisticsnorway/ssbno-statreg/issues/714)) ([5abf58f](https://github.com/statisticsnorway/ssbno-statreg/commit/5abf58ff31288be77d1217e4a525a1b2f18716af))
+
+
+### Build System and dependencies
+
+* Add retries and timeout for resolve image step during prod deploy ([#732](https://github.com/statisticsnorway/ssbno-statreg/issues/732)) ([b60679a](https://github.com/statisticsnorway/ssbno-statreg/commit/b60679a2d5134f50cfca3794b2961742954c5fd6))
+
 ## [0.3.0](https://github.com/statisticsnorway/ssbno-statreg/compare/v0.2.3...v0.3.0) (2026-12-08)
 
 
