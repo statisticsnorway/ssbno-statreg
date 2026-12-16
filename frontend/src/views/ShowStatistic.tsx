@@ -239,7 +239,11 @@ export default function ShowStatistic() {
 
       <div style={{ width: '100%' }}>
         <Heading data-size='xs'>Meld dato</Heading>
-        <Paragraph>Klikk på en variant for å melde en ny publiseringsdato</Paragraph>
+        <Paragraph>
+          {activeVariants.length > 0
+            ? 'Klikk på en variant for å melde en ny publiseringsdato'
+            : 'Legg til en variant for å kunne melde publiseringsdato på statistikken'}
+        </Paragraph>
         <div className='show-statistic-variants-container'>
           {activeVariants.map((variant) => (
             <VariantCard key={variant.id} shortname={shortname} variant={variant} />

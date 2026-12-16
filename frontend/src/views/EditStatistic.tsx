@@ -589,7 +589,7 @@ export default function EditStatistic() {
         <Divider />
         <div className='created-variants-title-container'>
           <Label>{getFieldLabel('Variant', 'variants')}</Label>
-          <Paragraph>Legg til variant for å kunne melde publiseringsdato på statistikken</Paragraph>
+          <Paragraph>Legg til en variant for å kunne melde publiseringsdato på statistikken</Paragraph>
         </div>
         {createdVariants.length > 0 && (
           <div className='created-variants-container'>
