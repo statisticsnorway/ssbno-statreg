@@ -62,6 +62,12 @@ export function formatVariant(variant?: Variant): string {
   return [frequency, revision].join(', ')
 }
 
+export function formatModalVariant(variant?: Variant): string {
+  const frequency = variant?.frequency?.name ?? '-'
+  if (variant?.revision?.code === 'I') return frequency.toLowerCase()
+  return formatVariant(variant).toLowerCase()
+}
+
 type ContactDisplay = Contact | NonNullable<StatisticDetails['contacts']>[number]
 
 export function formatContact(contact: ContactDisplay): string {
