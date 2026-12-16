@@ -847,7 +847,7 @@ describe('releasesService ', async () => {
           last_updated: now,
           date_created: now,
           cancelled: false,
-          comment: '',
+          comment: 'Opprett',
           variant: {
             connect: {
               id: 1,
@@ -881,7 +881,7 @@ describe('releasesService ', async () => {
           last_updated: now,
           date_created: now,
           cancelled: false,
-          comment: '',
+          comment: 'Opprett',
           variant: {
             connect: {
               id: 1,
@@ -897,6 +897,20 @@ describe('releasesService ', async () => {
         statregError: 'Missing required field(s): publish_time, period_from, period_to, release_date_precision',
       })
       expect(prismaMock.release.create).toHaveBeenCalledTimes(0)
+    })
+
+    test('uses the supplied comment when creating a release', async () => {
+      setPrismaResult(mockedSingleReleasePrismaResult)
+
+      await createRelease(prismaMock, 'kpi', '1', { ...mockCreateReleaseInput, comment: 'Test comment' }, now)
+
+      expect(prismaMock.release.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            comment: 'Test comment',
+          }),
+        })
+      )
     })
 
     test('returns 400 if any of the required fields are missing', async () => {

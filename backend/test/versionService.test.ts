@@ -193,6 +193,18 @@ describe('versionService ', () => {
       })
     })
 
+    test('uses comment from created object on create event', () => {
+      const entry = {
+        ...baseAuditlogEntry,
+        event_name: 'create',
+        new_value: JSON.stringify({ id: 1, comment: 'Ny publisering' }),
+      }
+
+      const result = auditlogEntryToVersion(entry)
+
+      expect(result.comment).toBe('Ny publisering')
+    })
+
     test('handles delete event', () => {
       const entry = {
         ...baseAuditlogEntry,

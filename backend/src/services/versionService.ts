@@ -31,6 +31,16 @@ export function diffObjects(
   return changes
 }
 
+function getCommentFromSnapshot(snapshot: string | null): string {
+  if (!snapshot) return ''
+  try {
+    const comment = JSON.parse(snapshot)?.comment
+    return typeof comment === 'string' ? comment : ''
+  } catch {
+    return ''
+  }
+}
+
 export function auditlogEntryToVersion(entry: Prisma.AuditLogGetPayload<null>): Version {
   const version = {
     change_type: entry.event_name,
@@ -40,7 +50,11 @@ export function auditlogEntryToVersion(entry: Prisma.AuditLogGetPayload<null>): 
     comment: '',
   }
 
-  if (entry.event_name === 'create' || entry.event_name === 'delete') {
+  if (entry.event_name === 'create') {
+    return { ...version, comment: getCommentFromSnapshot(entry.new_value) }
+  }
+
+  if (entry.event_name === 'delete') {
     return version
   }
 
