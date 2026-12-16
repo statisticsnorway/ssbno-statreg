@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
 import { useParams, Link as ReactRouterLink } from 'react-router'
-import { ApprovalStatusTag } from '../components/ApprovalStatus'
 import {
   Heading,
   Tabs,
@@ -30,7 +29,6 @@ import { RowCountSelect } from '../components/RowCountSelect'
 import { PaginatedReleasesTable, ReleasesTable } from '../components/ReleasesTable'
 import ReleaseFormModal from '../components/ReleaseFormModal'
 import {
-  ApprovalStatus,
   DayStatus,
   type ReleaseByIdResponse,
   type ReleaseListing,
@@ -247,7 +245,6 @@ export default function ReleaseForm() {
   const [calendarApiError, setCalendarApiError] = useState<string>('')
   const [variantReleasesApiError, setVariantReleasesApiError] = useState<string>('')
   const [sameDateReleasesApiError, setSameDateReleasesApiError] = useState<string>('')
-  const [approvalStatus, setApprovalStatus] = useState<string>(ApprovalStatus.PENDING)
 
   const hasSuggestedReleaseRef = useRef(false)
 
@@ -290,7 +287,6 @@ export default function ReleaseForm() {
         comment: '',
       }
 
-      setApprovalStatus(data?.approval_status ?? ApprovalStatus.PENDING)
       setValues(loaded)
       publishTimePicker.setSelected(loaded.publishTime)
       periodFromPicker.setSelected(loaded.periodFrom)
@@ -450,7 +446,6 @@ export default function ReleaseForm() {
         <Heading data-size='xs' level={2}>
           {statistic?.name} ({statistic?.shortname}), {frequencyName}, {revisionName}
         </Heading>
-        {!isEditing && <ApprovalStatusTag status={approvalStatus} />}
       </div>
 
       <form onSubmit={handleOnSubmit} className='release-form'>

@@ -348,7 +348,10 @@ export async function createRelease(
   await releaseAsserts.assertVariantExists(parsedVariantId, prisma)
   await releaseAsserts.assertVariantMatchesShortname(parsedVariantId, safeShortname, prisma)
 
-  const { publishTimeDate, periodFromDate, periodToDate, releaseDatePrecision } = await parseReleaseInput(prisma, body)
+  const { publishTimeDate, periodFromDate, periodToDate, releaseDatePrecision, comment } = await parseReleaseInput(
+    prisma,
+    body
+  )
 
   const release = await prisma.release.create({
     data: {
@@ -361,7 +364,7 @@ export async function createRelease(
       last_updated: now,
       date_created: now,
       desk_appoval_status: isCurrentUserAdmin() ? ApprovalStatus.ACCEPTED : ApprovalStatus.PENDING,
-      comment: '',
+      comment: comment || 'Opprett',
       variant: {
         connect: {
           id: parsedVariantId,

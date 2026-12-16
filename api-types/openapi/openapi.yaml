@@ -207,6 +207,7 @@ components:
         - $ref: '#/components/schemas/Release'
         - type: object
           properties:
+            comment: { type: string }
             release_date_precision: { type: string }
 
     Release_update:

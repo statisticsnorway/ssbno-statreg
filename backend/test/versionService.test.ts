@@ -193,6 +193,32 @@ describe('versionService ', () => {
       })
     })
 
+    test.each(['Release', 'Statistic'])('uses comment from created release/statistic on create events', (className) => {
+      const entry = {
+        ...baseAuditlogEntry,
+        class_name: className,
+        event_name: 'create',
+        new_value: JSON.stringify({ id: 1, comment: 'Test kommentar' }),
+      }
+
+      const result = auditlogEntryToVersion(entry)
+
+      expect(result.comment).toBe('Test kommentar')
+    })
+
+    test.each(['Variant', 'Frequency'])('ignores snapshot comment for %s create events', (className) => {
+      const entry = {
+        ...baseAuditlogEntry,
+        class_name: className,
+        event_name: 'create',
+        new_value: JSON.stringify({ id: 1, comment: 'Opprett' }),
+      }
+
+      const result = auditlogEntryToVersion(entry)
+
+      expect(result.comment).toBe('')
+    })
+
     test('handles delete event', () => {
       const entry = {
         ...baseAuditlogEntry,

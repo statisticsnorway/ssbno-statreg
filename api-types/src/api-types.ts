@@ -1097,6 +1097,7 @@ export interface components {
       period_from?: string
     }
     Release_create: components['schemas']['Release'] & {
+      comment?: string
       release_date_precision?: string
     }
     Release_update: components['schemas']['Release'] & {
