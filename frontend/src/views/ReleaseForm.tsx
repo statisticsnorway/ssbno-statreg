@@ -19,7 +19,7 @@ import { DatePicker } from '../components/DatePicker'
 import { suggestNextRelease } from '../lib/suggestions'
 import {
   formatDate,
-  formatVariant,
+  formatModalVariant,
   getDateOnlyAsString,
   parsePublishDateWithTime,
   getPublishTimeFilterForDate,
@@ -86,7 +86,7 @@ function getReleaseModalDescription(isEditing: boolean, updatedRelease: ReleaseD
   if (!isEditing) return getCreatedReleaseModalDescription(updatedRelease, isAdmin)
 
   const publishDate = formatDate(updatedRelease?.publish_time)
-  const variant = formatVariant(updatedRelease?.variant).toLowerCase()
+  const variant = formatModalVariant(updatedRelease?.variant)
 
   if (isAdmin) {
     return `Endringene for ${variant} med publiseringsdato ${publishDate} er godkjent og vises nå i publiseringskalenderen.`
@@ -97,7 +97,7 @@ function getReleaseModalDescription(isEditing: boolean, updatedRelease: ReleaseD
 
 function getCreatedReleaseModalDescription(createdRelease: ReleaseDetails, isAdmin: boolean) {
   const publishDate = formatDate(createdRelease?.publish_time)
-  const variant = formatVariant(createdRelease?.variant).toLowerCase()
+  const variant = formatModalVariant(createdRelease?.variant)
 
   if (isAdmin) {
     return `Publiseringsdatoen ${publishDate} for ${variant} er godkjent og vises nå i publiseringskalenderen.`
