@@ -17,7 +17,6 @@ import {
   ValidationMessage,
   Tag,
   Textarea,
-  Link,
   Card,
   Spinner,
   EXPERIMENTAL_Suggestion as Suggestion,
@@ -499,11 +498,8 @@ export default function EditStatistic() {
               <Popover placement='right' data-color='info'>
                 <ul>
                   <li>
-                    Statistikker som har blitt opprettet med status «Aktiv», kan ikke bli gjort om til «Kommende» igjen.
-                  </li>
-                  <li>
-                    For å slette en statistikk som har blitt feilopprettet må du ta kontakt med{' '}
-                    <Link href='mailto:desken@ssb.no'>desken@ssb.no</Link>
+                    Statistikker som har blitt opprettet med status «Aktiv», skal ikke bli gjort om til «Kommende»
+                    igjen.
                   </li>
                   <li>
                     Velg status «Ikke-aktiv» når statistikken er satt på pause på ubestemt tid, og du vil beholde
@@ -593,7 +589,7 @@ export default function EditStatistic() {
         <Divider />
         <div className='created-variants-title-container'>
           <Label>{getFieldLabel('Variant', 'variants')}</Label>
-          <Paragraph>Legg til variant for å kunne melde publiseringsdato på statistikken</Paragraph>
+          <Paragraph>Legg til en variant for å kunne melde publiseringsdato på statistikken</Paragraph>
         </div>
         {createdVariants.length > 0 && (
           <div className='created-variants-container'>
@@ -718,7 +714,7 @@ export default function EditStatistic() {
         <Divider />
         <Field>
           <Label>{getFieldLabel('Kommentar', 'comment')}</Label>
-          <Field.Description>Annen relevant informasjon.</Field.Description>
+          <Field.Description>Beskriv kort årsaken til endringen.</Field.Description>
           <Textarea rows={3} value={values.comment} onChange={(e) => handleValueChange('comment', e.target.value)} />
           {errors.comment && <ValidationMessage>{errors.comment}</ValidationMessage>}
         </Field>

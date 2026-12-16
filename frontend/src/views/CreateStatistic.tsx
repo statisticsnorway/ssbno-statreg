@@ -443,8 +443,8 @@ export default function CreateStatistic() {
                         igjen.
                       </li>
                       <li>
-                        For å slette en statistikk som har blitt feilopprettet må du ta kontakt med{' '}
-                        <Link href='mailto:desken@ssb.no'>desken@ssb.no</Link>
+                        For å slette en feilopprettet statistikk må du ta kontakt med{' '}
+                        <Link href='mailto:desken@ssb.no'>desken@ssb.no</Link>.
                       </li>
                     </ul>
                   </Popover>
@@ -492,7 +492,7 @@ export default function CreateStatistic() {
             <Divider />
             <div className='created-variants-title-container'>
               <Label>{getFieldLabel('Variant', 'variants')}</Label>
-              <Paragraph>Legg til variant for å kunne melde publiseringsdato på statistikken</Paragraph>
+              <Paragraph>Legg til en variant for å kunne melde publiseringsdato på statistikken</Paragraph>
             </div>
             {createdVariants.length > 0 && (
               <div className='created-variants-container'>
@@ -615,7 +615,7 @@ export default function CreateStatistic() {
             </Field>
             <Divider />
             <Field>
-              <Label>Kommentar (Valgfritt)</Label>
+              <Label>Kommentar</Label>
               <Field.Description>Annen relevant informasjon.</Field.Description>
               <Textarea
                 rows={3}

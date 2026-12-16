@@ -7,6 +7,7 @@ import {
   parsePublishDateWithTime,
   formatRevisionName,
   formatVariant,
+  formatModalVariant,
   formatContacts,
   getPublishTimeFilterForDate,
   toggleSort,
@@ -174,6 +175,26 @@ describe('utils', () => {
       }
 
       expect(formatVariant(variant)).toBe('Kvartal, -')
+    })
+  })
+
+  describe('formatModalVariant', () => {
+    test('omits the revision when it is Ingen', () => {
+      expect(
+        formatModalVariant({
+          frequency: { name: 'År' },
+          revision: { code: 'I' },
+        })
+      ).toBe('år')
+    })
+
+    test('includes other revisions', () => {
+      expect(
+        formatModalVariant({
+          frequency: { name: 'År' },
+          revision: { code: 'F' },
+        })
+      ).toBe('år, foreløpige')
     })
   })
 

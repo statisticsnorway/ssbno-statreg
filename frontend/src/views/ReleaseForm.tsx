@@ -12,14 +12,13 @@ import {
   Input,
   ValidationMessage,
   Textarea,
-  Link,
 } from '@statisticsnorway/design-react'
 import { DatePicker as AkselDatePicker, useDatepicker as useAkselDatePicker } from '@navikt/ds-react/DatePicker'
 import { DatePicker } from '../components/DatePicker'
 import { suggestNextRelease } from '../lib/suggestions'
 import {
   formatDate,
-  formatVariant,
+  formatModalVariant,
   getDateOnlyAsString,
   parsePublishDateWithTime,
   getPublishTimeFilterForDate,
@@ -76,20 +75,33 @@ function parseDateFromString(dateString: string | undefined): Date | undefined {
 }
 
 function getReleaseModalTitle(isEditing: boolean, isAdmin: boolean) {
-  if (!isEditing) return 'Publiseringsdato er registrert'
+  if (!isEditing) return isAdmin ? 'Ny publisering er registrert' : 'Publiseringsdato er registrert'
 
   return isAdmin ? 'Endringene er lagret og godkjent' : 'Endringer må godkjennes'
 }
 
 function getReleaseModalDescription(isEditing: boolean, updatedRelease: ReleaseDetails, isAdmin: boolean) {
-  if (!isEditing) return getCreatedReleaseModalDescription(updatedRelease)
+  if (!isEditing) return getCreatedReleaseModalDescription(updatedRelease, isAdmin)
 
-  return isAdmin ? 'Endringene er lagret og godkjent.' : 'Endringer på meldt dato må godkjennes på nytt.'
+  const publishDate = formatDate(updatedRelease?.publish_time)
+  const variant = formatModalVariant(updatedRelease?.variant)
+
+  if (isAdmin) {
+    return `Endringene for ${variant} med publiseringsdato ${publishDate} er godkjent og vises nå i publiseringskalenderen.`
+  }
+
+  return `Endringene for ${variant} med publiseringsdato ${publishDate} må godkjennes av Desken på nytt. Statusen oppdateres når Desken har behandlet dem.`
 }
 
-function getCreatedReleaseModalDescription(createdRelease: ReleaseDetails) {
-  const createdReleaseVariant = formatVariant(createdRelease?.variant).toLowerCase()
-  return `Datoen ${formatDate(createdRelease?.publish_time)} er nå sendt inn for ${createdReleaseVariant}.`
+function getCreatedReleaseModalDescription(createdRelease: ReleaseDetails, isAdmin: boolean) {
+  const publishDate = formatDate(createdRelease?.publish_time)
+  const variant = formatModalVariant(createdRelease?.variant)
+
+  if (isAdmin) {
+    return `Publiseringsdatoen ${publishDate} for ${variant} er godkjent og vises nå i publiseringskalenderen.`
+  }
+
+  return `Publiseringsdatoen ${publishDate} for ${variant} er sendt inn til godkjenning av Desken. Status for publiseringsdatoen vil oppdatere seg når Desken er ferdige.`
 }
 
 function DateReleasesTable({
@@ -462,8 +474,7 @@ export default function ReleaseForm() {
         <Field>
           <Label>Publiseringsdato</Label>
           <Field.Description>
-            Nye datoer og endringer må meldes minst 3 måneder i forveien. <br />
-            For kortere frister, kontakt <Link href='mailto:desken@ssb.no'>desken</Link>.
+            Nye datoer og endringer må meldes minst 3 måneder i forveien. Som admin kan du melde med kortere frist.
           </Field.Description>
           <Input id='publishTime' size={10} {...publishTimePicker.inputProps} aria-invalid={!!errors.publishTime} />
           <div aria-live='polite' role='status'>

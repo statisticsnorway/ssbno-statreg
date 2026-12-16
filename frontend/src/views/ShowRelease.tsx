@@ -164,8 +164,7 @@ export default function ShowRelease() {
             data-color='danger'
           >
             <Paragraph>
-              Datoen vil bli fjernet fra den aktive kalenderen, men vil fortsatt være tilgjengelig i systemarkivet. Vil
-              du forstatt slette?
+              Datoen vil bli fjernet fra kalenderen. Vil du fortsatt slette datoen?
             </Paragraph>
             <div style={{ display: 'flex', gap: 'var(--ds-size-2)', marginTop: 'var(--ds-size-2)' }}>
               <Button
