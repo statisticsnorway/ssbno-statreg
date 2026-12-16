@@ -404,6 +404,27 @@ describe('utils', () => {
 
       expect(formatYear(false, periodFrom, periodTo)).toBe('2010/2011')
     })
+
+    test('returns year with hyphen when period spans more than two consecutive years', () => {
+      const periodFrom = new Date(Date.UTC(1990, 0, 1))
+      const periodTo = new Date(Date.UTC(2025, 11, 31))
+
+      expect(formatYear(false, periodFrom, periodTo)).toBe('1990-2025')
+    })
+
+    test('returns year with hyphen when period spans two consecutive years but is longer than a year', () => {
+      const periodFrom = new Date(Date.UTC(2011, 0, 1))
+      const periodTo = new Date(Date.UTC(2012, 9, 31))
+
+      expect(formatYear(false, periodFrom, periodTo)).toBe('2011-2012')
+    })
+
+    test('returns year with slash for a full school year e.g. school year/hunting year', () => {
+      const periodFrom = new Date(Date.UTC(2010, 7, 1))
+      const periodTo = new Date(Date.UTC(2011, 6, 31))
+
+      expect(formatYear(false, periodFrom, periodTo)).toBe('2010/2011')
+    })
   })
 
   describe('parseHumanReadableMeasuringPeriod', () => {
@@ -575,7 +596,7 @@ describe('utils', () => {
         expectedEn: '2011',
       },
       {
-        scenarioDescription: 'calendar year school year/hunting year',
+        scenarioDescription: 'annual period spanning two calendar years (school year/hunting year)',
         frequencyCode: 'Y',
         periodFrom: '01.09.2010',
         periodTo: '31.03.2011',
