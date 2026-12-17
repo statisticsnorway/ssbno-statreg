@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.5.0](https://github.com/statisticsnorway/ssbno-statreg/compare/v0.4.0...v0.5.0) (2026-12-17)
+
+
+### Features
+
+* Mim 3208 serve openapi spec ([#738](https://github.com/statisticsnorway/ssbno-statreg/issues/738)) ([b601a43](https://github.com/statisticsnorway/ssbno-statreg/commit/b601a439721205cc16f03457322b21fa807e0ba4))
+
+
+### Bug Fixes
+
+* Bug fixes for visual adjustments [MIM-3319] ([#735](https://github.com/statisticsnorway/ssbno-statreg/issues/735)) ([b0bc612](https://github.com/statisticsnorway/ssbno-statreg/commit/b0bc612936753b6edaf6ed9823b8dd6215600522))
+* Text changes ([#737](https://github.com/statisticsnorway/ssbno-statreg/issues/737)) ([3400b05](https://github.com/statisticsnorway/ssbno-statreg/commit/3400b0585331ead020d46eac9820a02082c7826d))
+
+
+### Build System and dependencies
+
+* Adjust retry and wait times for prod deploy workflow ([#736](https://github.com/statisticsnorway/ssbno-statreg/issues/736)) ([6c47ff2](https://github.com/statisticsnorway/ssbno-statreg/commit/6c47ff245dcd891ddb3e23931edfce35bfadce99))
+
 ## [0.4.0](https://github.com/statisticsnorway/ssbno-statreg/compare/v0.3.0...v0.4.0) (2026-12-16)
 
 
