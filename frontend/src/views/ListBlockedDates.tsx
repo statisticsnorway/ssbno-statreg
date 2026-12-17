@@ -103,7 +103,7 @@ export default function ListBlockedDates() {
   }
 
   useEffect(() => {
-    fetchBlockedDates()
+    void fetchBlockedDates()
   }, [])
 
   async function deleteBlockedDate(date: string | undefined) {

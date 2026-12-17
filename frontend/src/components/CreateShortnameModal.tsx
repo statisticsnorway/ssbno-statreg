@@ -33,7 +33,7 @@ export function CreateShortnameModal({ openCreateShortnameModal }: Readonly<Crea
       }
       setShortnames(data.map(({ shortname }) => shortname ?? '') ?? [])
     }
-    fetchShortnames()
+    void fetchShortnames()
   }, [isAdmin])
 
   function validateShortname(value: string) {
@@ -81,7 +81,7 @@ export function CreateShortnameModal({ openCreateShortnameModal }: Readonly<Crea
     e.preventDefault()
 
     if (!validateShortname(shortnameInput)) return
-    createShortname()
+    void createShortname()
   }
 
   function handleCloseModal() {

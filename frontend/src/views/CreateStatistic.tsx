@@ -197,7 +197,7 @@ export default function CreateStatistic() {
       await Promise.all([fetchDivisions(), fetchContacts()])
     }
 
-    initializeCreateStatistic()
+    void initializeCreateStatistic()
   }, [createdShortname, isAdmin, navigate])
 
   function isRequired(field: StatisticFormField) {
@@ -383,7 +383,7 @@ export default function CreateStatistic() {
 
     if (Object.keys(nextErrors).length) return
 
-    createStatistic()
+    void createStatistic()
   }
 
   if (!isAdmin) return <ErrorPage type={ErrorType.NOTAUTH} />

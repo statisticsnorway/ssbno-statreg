@@ -234,7 +234,7 @@ export function VariantModal({
       }
       setFrequencies(data)
     }
-    fetchFrequencies()
+    void fetchFrequencies()
   }, [])
 
   function createVariant() {

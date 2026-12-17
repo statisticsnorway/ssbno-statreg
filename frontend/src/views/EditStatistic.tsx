@@ -227,7 +227,7 @@ export default function EditStatistic() {
       await Promise.all([fetchDivisions(), fetchContacts()])
     }
 
-    initializeUpdateStatistic()
+    void initializeUpdateStatistic()
   }, [isAdmin, setRegionLevelValues, shortname])
 
   useEffect(() => {
@@ -249,7 +249,7 @@ export default function EditStatistic() {
       setRelationOptionsStatus('loaded')
     }
 
-    fetchRelationStatistics()
+    void fetchRelationStatistics()
   }, [isAdmin, relationOptionsStatus, shortname])
 
   function isRequired(field: StatisticFormField) {
@@ -454,7 +454,7 @@ export default function EditStatistic() {
 
     if (Object.keys(nextErrors).length) return
 
-    updateStatistic()
+    void updateStatistic()
   }
 
   function getFieldLabel(label: string, field: StatisticFormField) {

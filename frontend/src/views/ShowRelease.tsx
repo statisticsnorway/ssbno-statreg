@@ -163,15 +163,13 @@ export default function ShowRelease() {
             onClose={() => setIsDeletePopoverOpen(false)}
             data-color='danger'
           >
-            <Paragraph>
-              Datoen vil bli fjernet fra kalenderen. Vil du fortsatt slette datoen?
-            </Paragraph>
+            <Paragraph>Datoen vil bli fjernet fra kalenderen. Vil du fortsatt slette datoen?</Paragraph>
             <div style={{ display: 'flex', gap: 'var(--ds-size-2)', marginTop: 'var(--ds-size-2)' }}>
               <Button
                 data-color='danger'
                 onClick={() => {
                   setIsDeletePopoverOpen(false)
-                  archiveRelease()
+                  void archiveRelease()
                 }}
               >
                 Ja, slett
