@@ -21,4 +21,8 @@ overrides:
   cross-spawn: 7.1.1
   shell-quote: 1.11.0
   proxy-addr: 2.0.8
+  js-yaml: 4.3.2
+  mysql2: 3.23.1
+  zod: 4.6.6
+  deepmerge-ts: 8.0.0
 minimumReleaseAge: 4320 # 3 days
