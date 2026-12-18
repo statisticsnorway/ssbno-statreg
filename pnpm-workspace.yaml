@@ -12,13 +12,18 @@ allowBuilds:
 # Sikkerhetspinninger. Må ligge her - pnpm leser ikke npm sitt "overrides"-felt i package.json.
 overrides:
   valibot: 1.2.0
-  body-parser: 2.2.1
-  fastify: 5.8.5
+  body-parser: 2.4.0
+  fastify: 5.12.5
   qs: 6.14.1
   lodash: 4.18.1
   nanoid: 6.0.1
-  fast-uri: 3.1.5
+  fast-uri: 3.1.9
   cross-spawn: 7.1.1
   shell-quote: 1.11.0
   proxy-addr: 2.0.8
+  js-yaml: 4.3.2
+  mysql2: 3.23.1
+  zod: 4.6.6
+  deepmerge-ts: 8.0.0
+  effect: 3.22.1
 minimumReleaseAge: 4320 # 3 days
