@@ -1,6 +1,6 @@
 {
   "name": "@statisticsnorway/statreg-api-types",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "Types and api specification for the Statistikkregisteret application",
   "type": "module",
   "publishConfig": {
