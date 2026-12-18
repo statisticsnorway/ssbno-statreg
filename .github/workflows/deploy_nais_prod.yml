@@ -63,12 +63,14 @@ jobs:
           echo "::error ::$image is still unavailable after 15 attempts. Check 'Deploy to TEST' for this commit, then re-run."
           exit 1
       - name: Migrate database
+        id: migrate_database
         uses: ./.github/actions/migrate
         timeout-minutes: 18
         with:
           image: ${{ steps.image.outputs.image }}
           environment: prod
       - name: Deploy to Nais
+        id: deploy_app_to_nais
         uses: nais/deploy/actions/deploy@849e900e3cfa7faf7ad1532bb3a3e6499c932199 # v2
         env:
           TEAM: ssbno
@@ -76,3 +78,51 @@ jobs:
           RESOURCE: .nais/prod.yaml
           VAR: image=${{ steps.image.outputs.image }}
           DEPLOY_SERVER: deploy.ssb.cloud.nais.io:443
+      - name: Send failure message to Slack
+        id: slack_failure
+        if: steps.migrate_database.outcome == 'failure' || steps.deploy_app_to_nais.outcome == 'failure'
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
+        env:
+          ACTOR: ${{ github.actor }}
+          REF: ${{ github.ref_name }}
+          RUN_NUMBER: ${{ github.run_number }}
+          WORKFLOW: ${{ github.workflow }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        with:
+          webhook: ${{ secrets.SLACK_MIMIR_UTV }}
+          webhook-type: incoming-webhook
+          payload: |
+            {
+              "blocks": [
+                {
+                  "type": "header",
+                  "text": {
+                    "type": "plain_text",
+                      "text": "${{ env.WORKFLOW }} in ${{ env.REPO }}"
+                  }
+                },
+                {
+                  "type": "context",
+                  "elements": [
+                    {
+                      "type": "image",
+                      "image_url": "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png",
+                      "alt_text" : "Github logo"
+                    },
+                    {
+                    "type": "mrkdwn",
+                    "text": "Run by: *${{ env.ACTOR }}* on: *${{ env.REF }}*"
+                    }
+                  ]
+                },
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "💣 Build ${{ env.RUN_NUMBER }} is a *${{ job.status }}*, and that's cool!\nCommit message: *${{ env.COMMIT_MSG }}*\nIf you want to fix it, start by looking at the <https://github.com/${{ env.REPO }}/actions/runs/${{ env.RUN_ID }}|workflow output>"
+                  }
+                }
+              ]
+            }
