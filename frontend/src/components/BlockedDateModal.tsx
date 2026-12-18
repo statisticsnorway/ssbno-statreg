@@ -62,7 +62,7 @@ export function BlockedDateModal({
   function submitBlockedDate(e: React.ChangeEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!validateFields() || !selectedDay) return
-    createBlockedDate(selectedDay, comment)
+    void createBlockedDate(selectedDay, comment)
   }
 
   async function createBlockedDate(date: Date, message: string) {

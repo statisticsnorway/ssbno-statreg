@@ -115,7 +115,7 @@ export default function ListReleases() {
       setTotal(data.total ?? 0)
       setLoadedReleaseQuery(releaseQuery)
     }
-    fetchReleases()
+    void fetchReleases()
     return () => {
       active = false
     }
@@ -158,7 +158,7 @@ export default function ListReleases() {
 
       setShortnames(data ?? [])
     }
-    fetchShortnames()
+    void fetchShortnames()
   }, [])
 
   function updateRowCount(newCount: number) {

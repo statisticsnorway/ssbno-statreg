@@ -170,8 +170,8 @@ export default function ShowStatistic() {
 
       setReleases(data.releases ?? [])
     }
-    fetchStatistic()
-    if (shortname) fetchReleases(shortname)
+    void fetchStatistic()
+    if (shortname) void fetchReleases(shortname)
   }, [shortname])
 
   useEffect(() => {
@@ -185,7 +185,7 @@ export default function ShowStatistic() {
 
       setAllContacts(data ?? [])
     }
-    fetchContacts()
+    void fetchContacts()
   }, [])
 
   async function saveContacts() {
@@ -323,7 +323,7 @@ export default function ShowStatistic() {
             <form
               onSubmit={(e) => {
                 e.preventDefault()
-                saveContacts()
+                void saveContacts()
               }}
             >
               <Field>

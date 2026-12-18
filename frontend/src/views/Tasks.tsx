@@ -171,7 +171,7 @@ function ListReleasesTable({ isAdmin, setApiError, approvedReleasesCount }: List
       setReleases(data.releases ?? [])
       setTotal(data.total ?? 0)
     }
-    fetchReleases(start, rowCount, selectedShortnames, sortBy)
+    void fetchReleases(start, rowCount, selectedShortnames, sortBy)
   }, [isAdmin, start, rowCount, selectedShortnames, sortBy, setApiError, approvedReleasesCount])
 
   useEffect(() => {
@@ -186,7 +186,7 @@ function ListReleasesTable({ isAdmin, setApiError, approvedReleasesCount }: List
 
       setShortnames(data ?? [])
     }
-    fetchShortnames()
+    void fetchShortnames()
   }, [isAdmin, setApiError])
 
   useEffect(() => {
@@ -199,7 +199,7 @@ function ListReleasesTable({ isAdmin, setApiError, approvedReleasesCount }: List
       }))
       setSelectedShortnames(newSelectedShortnames)
     }
-    setSelectedShortnamesFromQuery()
+    void setSelectedShortnamesFromQuery()
   }, [isAdmin, shortnamesQuery])
 
   return (
@@ -274,7 +274,7 @@ export default function Tasks() {
       setPendingReleases(data.releases ?? [])
       setPendingTotal(data.total ?? 0)
     }
-    fetchPendingReleases(pendingSortBy)
+    void fetchPendingReleases(pendingSortBy)
   }, [isAdmin, pendingSortBy, approvedReleasesCount])
 
   async function batchApproveReleases() {
@@ -297,7 +297,7 @@ export default function Tasks() {
 
     if (!selectedPendingReleaseIds.length) return
 
-    batchApproveReleases()
+    void batchApproveReleases()
   }
 
   function clearPendingReleaseSelection() {

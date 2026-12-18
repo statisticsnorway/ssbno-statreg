@@ -55,7 +55,7 @@ export default function StatisticVersions() {
       setVersions(data ?? [])
     }
 
-    initializeStatisticVersions()
+    void initializeStatisticVersions()
   }, [shortname])
 
   if (invalidShortname) return <ErrorPage type={ErrorType.NOTFOUND} />

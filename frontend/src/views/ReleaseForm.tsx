@@ -129,7 +129,7 @@ function DateReleasesTable({
       }
       setReleases(data.releases ?? [])
     }
-    fetchReleases()
+    void fetchReleases()
   }, [sortBy, selectedDate, apiErrorEmit])
 
   return (
@@ -174,7 +174,7 @@ function VariantReleasesTable({
       latestReleaseEmit?.(data.releases?.[0] ?? undefined)
     }
 
-    fetchVariantReleases()
+    void fetchVariantReleases()
   }, [shortname, variantId, count, start, sortBy, apiErrorEmit, latestReleaseEmit])
 
   function updateRowCount(newCount: number) {
@@ -295,7 +295,7 @@ export default function ReleaseForm() {
       setVariant(data?.variant)
     }
 
-    setPrefilledValues()
+    void setPrefilledValues()
     // eslint-disable-next-line @eslint-react/exhaustive-deps
   }, [releaseId])
 
@@ -316,7 +316,7 @@ export default function ReleaseForm() {
         },
       })
     }
-    fetchVariant()
+    void fetchVariant()
   }, [shortname, variantId])
 
   function handleLatestReleaseEmit(latestRelease: ReleaseListing | undefined) {
@@ -415,9 +415,9 @@ export default function ReleaseForm() {
     }
 
     if (isEditing) {
-      updateRelease(payload)
+      void updateRelease(payload)
     } else {
-      createRelease(payload)
+      void createRelease(payload)
     }
   }
 
