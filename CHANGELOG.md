@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.5.1](https://github.com/statisticsnorway/ssbno-statreg/compare/v0.5.0...v0.5.1) (2026-12-18)
+
+
+### Build System and dependencies
+
+* bump react-router from 8.4.0 to 8.5.1 ([#747](https://github.com/statisticsnorway/ssbno-statreg/issues/747)) ([af9239a](https://github.com/statisticsnorway/ssbno-statreg/commit/af9239a7036be335a70b7ce3e0a5ec533c4325e3))
+* Bump security patches 18-12-26 ([#746](https://github.com/statisticsnorway/ssbno-statreg/issues/746)) ([7c6edfc](https://github.com/statisticsnorway/ssbno-statreg/commit/7c6edfc8c6fed15bb09433550bf07634ef056a34))
+* bump vite from 8.3.3 to 8.3.7 ([#745](https://github.com/statisticsnorway/ssbno-statreg/issues/745)) ([d931156](https://github.com/statisticsnorway/ssbno-statreg/commit/d9311564660caf5c8f9a61409e275383ae465bb4))
+* Setup slack alerts on failed deploys ([#744](https://github.com/statisticsnorway/ssbno-statreg/issues/744)) ([15c127b](https://github.com/statisticsnorway/ssbno-statreg/commit/15c127b25e86868c41ee22160c32c0e35e605e9d))
+
 ## [0.5.0](https://github.com/statisticsnorway/ssbno-statreg/compare/v0.4.0...v0.5.0) (2026-12-17)
 
 
