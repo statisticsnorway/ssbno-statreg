@@ -10,6 +10,7 @@ export interface AuthContext {
 
 export interface RequestContext {
   auth?: AuthContext
+  canSwitchAdminMode?: boolean
   isAdmin?: boolean
 }
 

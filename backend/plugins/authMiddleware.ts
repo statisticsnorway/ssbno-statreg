@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction, RequestHandler } from 'express'
 import { createRemoteJWKSet, jwtVerify, type JWTPayload } from 'jose'
-import { asyncLocalStorage } from '../src/lib/context'
+import { asyncLocalStorage, isCurrentUserAdmin } from '../src/lib/context'
 import { parseAdminGroupsFromEnv } from '@/lib/utils'
 
 export function unauthorized(res: Response, message: string) {
@@ -41,8 +41,14 @@ export function isAdmin(claims: JWTPayload | undefined): boolean {
   return adminGroups.some((group) => groups.includes(group))
 }
 
-export const skipAuth: RequestHandler = (_req, _res, next) =>
-  asyncLocalStorage.run({ isAdmin: process.env.AUTH_ENABLED === 'false' }, next)
+function runWithAdminMode(req: Request, canSwitchAdminMode: boolean, next: NextFunction) {
+  // The browser can opt out of existing privileges, never grant them.
+  const effectiveAdmin = canSwitchAdminMode && req.header('X-Admin-Mode') !== 'off'
+  asyncLocalStorage.run({ auth: req.auth, canSwitchAdminMode, isAdmin: effectiveAdmin }, next)
+}
+
+export const skipAuth: RequestHandler = (req, _res, next) =>
+  runWithAdminMode(req, process.env.AUTH_ENABLED === 'false', next)
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ;(skipAuth as any).__skipAuth = true
 
@@ -67,8 +73,7 @@ export function createKeycloakAuthMiddleware(issuer: string, jwksUri: string, au
         name: typeof payload.name === 'string' ? payload.name : undefined,
       }
 
-      // Adding the auth to application context, this is isolated per request and thread so we can read the context in other parts of the application without passing props.
-      asyncLocalStorage.run({ auth: req.auth, isAdmin: isAdmin(payload) }, next)
+      runWithAdminMode(req, isAdmin(payload), next)
     } catch {
       return unauthorized(res, 'Invalid or expired token')
     }
@@ -94,7 +99,10 @@ export function requireAuthorization(): RequestHandler {
 }
 
 export function requireAdminAuthorization(): RequestHandler {
-  if (process.env.AUTH_ENABLED === 'false') return skipAuth
+  // Returning skipAuth here would make the router register admin routes as public.
+  if (process.env.AUTH_ENABLED === 'false') {
+    return (_req, res, next) => (isCurrentUserAdmin() ? next() : forbidden(res, 'Insufficient access'))
+  }
 
   return (req, res, next) => {
     if (!req.auth) {
@@ -113,7 +121,7 @@ export function requireAdminAuthorization(): RequestHandler {
       return forbidden(res, 'Missing authorization groups')
     }
 
-    if (!isAdmin(claims)) {
+    if (!isCurrentUserAdmin()) {
       return forbidden(res, 'Insufficient access')
     }
 

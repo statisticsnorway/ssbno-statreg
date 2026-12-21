@@ -201,25 +201,15 @@ describe('authMiddleWare', () => {
         process.env = { ...OLD_ENV }
       })
 
-      test('bypasses and provides admin context when AUTH_ENABLED=false', async () => {
+      test('enforces the selected mode even with authentication disabled', async () => {
         process.env.AUTH_ENABLED = 'false'
-
-        const { requireAdminAuthorization: requireAdminAuthorization } = await import('../plugins/authMiddleware')
+        const { requireAdminAuthorization } = await import('../plugins/authMiddleware')
         const { asyncLocalStorage } = await import('../src/lib/context')
-
         const handler = requireAdminAuthorization()
-        const req = httpMocks.createRequest()
-
-        let isAdminInContext: boolean | undefined
-
-        const nextWithContextCheck = vi.fn(() => {
-          isAdminInContext = asyncLocalStorage.getStore()?.isAdmin
-        })
-
-        await handler(req, res, nextWithContextCheck as any)
-
-        expect(nextWithContextCheck).toHaveBeenCalledOnce()
-        expect(isAdminInContext).toBe(true)
+        expect(handler).not.toHaveProperty('__skipAuth')
+        await asyncLocalStorage.run({ isAdmin: false }, () => handler(httpMocks.createRequest(), res, next as any))
+        expect(res.statusCode).toBe(403)
+        expect(next).not.toHaveBeenCalled()
       })
 
       test('returns 401 when not authenticated', async () => {
@@ -292,7 +282,8 @@ describe('authMiddleWare', () => {
           },
         }
 
-        await handler(req, res, next as any)
+        const { asyncLocalStorage } = await import('../src/lib/context')
+        await asyncLocalStorage.run({ isAdmin: true }, () => handler(req, res, next as any))
 
         expect(next).toHaveBeenCalledOnce()
         expect(res.statusCode).toBe(200)

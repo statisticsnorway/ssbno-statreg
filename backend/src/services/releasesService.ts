@@ -450,7 +450,7 @@ export async function updateRelease(
 ): Promise<ReleaseDetails> {
   const idAsNumber = parseId(id)
 
-  if (body?.archived === true && !isCurrentUserAdmin()) {
+  if (body?.archived !== undefined && !isCurrentUserAdmin()) {
     throw new StatregError('Only admins can archive releases', 403)
   }
 

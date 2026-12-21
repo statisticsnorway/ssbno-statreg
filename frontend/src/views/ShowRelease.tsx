@@ -4,6 +4,7 @@ import { Heading, Link, Paragraph, Details, Card, Button, Spinner, Popover } fro
 import { PencilWritingIcon, TrashIcon } from '@navikt/aksel-icons'
 import { ApprovalStatusTag } from '../components/ApprovalStatus'
 import client from '../api'
+import { useAuth } from '../context/AuthContext'
 import { type ReleaseDetails, type Version } from '@ssbno-statreg/shared'
 import { formatDateTime, formatDate, formatVariant } from '../lib/utils'
 import { ErrorAlert } from '../components/ErrorAlert'
@@ -20,6 +21,7 @@ function formatPeriod(from?: string, to?: string): string {
 }
 
 export default function ShowRelease() {
+  const { auth } = useAuth()
   const [release, setRelease] = useState<ReleaseDetails>({})
   const [versions, setVersions] = useState<Version[] | null>(null)
   const [isLoadingVersions, setIsLoadingVersions] = useState(false)
@@ -78,7 +80,7 @@ export default function ShowRelease() {
   }
 
   async function archiveRelease() {
-    if (!id) return
+    if (!id || !auth?.isAdmin) return
 
     const { error } = await client.PUT('/releases/{id}', {
       params: { path: { id } },
@@ -148,40 +150,40 @@ export default function ShowRelease() {
             <PencilWritingIcon aria-hidden /> Rediger
           </ReactRouterLink>
         </Button>
-        <Popover.TriggerContext>
-          <Popover.Trigger
-            data-size='sm'
-            variant='tertiary'
-            data-color='danger'
-            onClick={() => setIsDeletePopoverOpen(!isDeletePopoverOpen)}
-          >
-            <TrashIcon aria-hidden /> Slett
-          </Popover.Trigger>
-          <Popover
-            placement='left'
-            open={isDeletePopoverOpen}
-            onClose={() => setIsDeletePopoverOpen(false)}
-            data-color='danger'
-          >
-            <Paragraph>
-              Datoen vil bli fjernet fra kalenderen. Vil du fortsatt slette datoen?
-            </Paragraph>
-            <div style={{ display: 'flex', gap: 'var(--ds-size-2)', marginTop: 'var(--ds-size-2)' }}>
-              <Button
-                data-color='danger'
-                onClick={() => {
-                  setIsDeletePopoverOpen(false)
-                  archiveRelease()
-                }}
-              >
-                Ja, slett
-              </Button>
-              <Button variant='tertiary' onClick={() => setIsDeletePopoverOpen(false)}>
-                Avbryt
-              </Button>
-            </div>
-          </Popover>
-        </Popover.TriggerContext>
+        {auth?.isAdmin && (
+          <Popover.TriggerContext>
+            <Popover.Trigger
+              data-size='sm'
+              variant='tertiary'
+              data-color='danger'
+              onClick={() => setIsDeletePopoverOpen(!isDeletePopoverOpen)}
+            >
+              <TrashIcon aria-hidden /> Slett
+            </Popover.Trigger>
+            <Popover
+              placement='left'
+              open={isDeletePopoverOpen}
+              onClose={() => setIsDeletePopoverOpen(false)}
+              data-color='danger'
+            >
+              <Paragraph>Datoen vil bli fjernet fra kalenderen. Vil du fortsatt slette datoen?</Paragraph>
+              <div style={{ display: 'flex', gap: 'var(--ds-size-2)', marginTop: 'var(--ds-size-2)' }}>
+                <Button
+                  data-color='danger'
+                  onClick={() => {
+                    setIsDeletePopoverOpen(false)
+                    archiveRelease()
+                  }}
+                >
+                  Ja, slett
+                </Button>
+                <Button variant='tertiary' onClick={() => setIsDeletePopoverOpen(false)}>
+                  Avbryt
+                </Button>
+              </div>
+            </Popover>
+          </Popover.TriggerContext>
+        )}
       </div>
     </>
   )

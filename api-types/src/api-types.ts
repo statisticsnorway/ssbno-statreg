@@ -992,6 +992,8 @@ export interface paths {
           }
           content: {
             'application/json': {
+              /** @description The authenticated user has admin privileges even when admin mode is off. */
+              canSwitchAdminMode?: boolean
               /** @example true */
               isAdmin?: boolean
               /** @example alice@example.com */
