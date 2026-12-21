@@ -1,5 +1,5 @@
 import { type RequestHandler, Router } from 'express'
-import { isCurrentUserAdmin } from '@/lib/context'
+import { asyncLocalStorage, isCurrentUserAdmin } from '@/lib/context'
 
 const AUTH_PREFIX = '/api/auth'
 
@@ -17,20 +17,12 @@ export default function createAuthRouter(requireAuth: RequestHandler): Router {
   })
 
   router.get(`${AUTH_PREFIX}/authenticate`, requireAuth, (req, res) => {
-    // We want a default object if auth is not available or not in use.
-    if (!req.auth) {
-      res.json({
-        isAdmin: isCurrentUserAdmin(),
-        email: '',
-        fullName: '',
-      })
-      return
-    }
-
+    res.set('Cache-Control', 'no-store')
     res.json({
       isAdmin: isCurrentUserAdmin(),
-      email: req.auth.email,
-      fullName: req.auth.name,
+      canSwitchAdminMode: asyncLocalStorage.getStore()?.canSwitchAdminMode === true,
+      email: req.auth?.email ?? '',
+      fullName: req.auth?.name ?? '',
     })
   })
 

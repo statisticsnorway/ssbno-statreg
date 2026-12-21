@@ -1058,6 +1058,9 @@ paths:
               schema:
                 type: object
                 properties:
+                  canSwitchAdminMode:
+                    type: boolean
+                    description: The authenticated user has admin privileges even when admin mode is off.
                   isAdmin:
                     type: boolean
                     example: true

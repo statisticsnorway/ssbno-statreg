@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import './ListBlockedDates.css'
+import { useAuth } from '../context/AuthContext'
+import ErrorPage, { ErrorType } from './ErrorPage'
 import { Button, Heading, Link, Paragraph, Popover, Table } from '@statisticsnorway/design-react'
 import { ArrowLeftIcon, PlusCircleIcon, TrashIcon } from '@navikt/aksel-icons'
 import { Link as ReactRouterLink } from 'react-router'
@@ -87,6 +89,13 @@ function BlockedDatesTable({ days, onDelete }: BlockedDatesTableProps) {
 }
 
 export default function ListBlockedDates() {
+  const { auth, loading } = useAuth()
+  if (loading) return null
+  if (!auth?.isAdmin) return <ErrorPage type={ErrorType.NOTAUTH} />
+  return <AdminBlockedDates />
+}
+
+function AdminBlockedDates() {
   const [blockedDates, setBlockedDates] = useState<BlockedReleaseDate[]>([])
   const [apiError, setApiError] = useState<string[]>([])
   const [showCreateModal, setShowCreateModal] = useState(false)

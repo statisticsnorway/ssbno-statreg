@@ -625,8 +625,8 @@ describe('releasesService ', async () => {
       })
     })
 
-    test('rejects when a non-admin archives a release', async () => {
-      const archivedReleaseInput = { ...mockUpdateReleaseInput, archived: true }
+    test.each([true, false])('rejects a non-admin setting archived to %s', async (archived) => {
+      const archivedReleaseInput = { ...mockUpdateReleaseInput, archived }
 
       await expect(
         asyncLocalStorage.run({ isAdmin: false }, () => updateRelease(prismaMock, '1', archivedReleaseInput, now))

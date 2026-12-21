@@ -2,10 +2,8 @@ import { createContext, use, useEffect, useState, useMemo, type ReactNode } from
 import { type AuthResponse } from '@ssbno-statreg/shared'
 import client from '../api'
 
-const SESSION_STORAGE_KEY = 'auth'
-
 type AuthContextValue = {
-  auth: AuthResponse | null | undefined
+  auth: AuthResponse | undefined
   loading: boolean
 }
 
@@ -22,41 +20,33 @@ async function fetchAuthState(): Promise<AuthResponse | undefined> {
   return data
 }
 
-function readFromSessionStorage(): AuthResponse | undefined | null {
-  try {
-    const stored = sessionStorage.getItem(SESSION_STORAGE_KEY)
-    return stored ? (JSON.parse(stored) as AuthResponse) : null
-  } catch {
-    return null
-  }
-}
-
-function writeToSessionStorage(auth: AuthResponse | undefined): void {
-  try {
-    sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(auth))
-  } catch {
-    // sessionStorage may be unavailable in some private-browsing environments
-    console.warn('Failed to write auth data to sessionStorage')
-  }
-}
-
 export function AuthProvider({ children }: Readonly<{ children: ReactNode }>) {
-  const [auth, setAuth] = useState<AuthResponse | undefined | null>(() => readFromSessionStorage())
-  const [loading, setLoading] = useState(!auth)
+  const [auth, setAuth] = useState<AuthResponse>()
+  const [loading, setLoading] = useState(true)
 
   const authContextProps = useMemo(() => ({ auth, loading }), [auth, loading])
 
   useEffect(() => {
-    if (auth) return
+    let active = true
+    // Back/forward navigation can restore a page with the previous mode and API client.
+    function onPageShow(event: PageTransitionEvent) {
+      if (event.persisted) window.location.reload()
+    }
+    window.addEventListener('pageshow', onPageShow)
 
     fetchAuthState()
       .then((data) => {
-        writeToSessionStorage(data)
-        setAuth(data)
+        if (active) setAuth(data)
       })
       .catch(console.error)
-      .finally(() => setLoading(false))
-  }, [auth])
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+      window.removeEventListener('pageshow', onPageShow)
+    }
+  }, [])
 
   return <AuthContext value={authContextProps}>{children}</AuthContext>
 }
