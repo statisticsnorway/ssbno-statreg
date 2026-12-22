@@ -3,3 +3,5 @@ type: Postgres
 name: statreg-api-db
 spec:
   majorVersion: '18'
+  highAvailability: true
+    
