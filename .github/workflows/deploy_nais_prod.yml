@@ -71,7 +71,7 @@ jobs:
           environment: prod
       - name: Deploy to Nais
         id: deploy_app_to_nais
-        uses: nais/deploy/actions/deploy@849e900e3cfa7faf7ad1532bb3a3e6499c932199 # v2
+        uses: nais/deploy/actions/deploy@35c909a539abe11f58759a953a131cb33236248d # v2
         env:
           TEAM: ssbno
           CLUSTER: prod
